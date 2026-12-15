@@ -276,7 +276,7 @@ if(P.get("view")==="table") state.view = "table";
 if(P.get("sort")) state.sort = P.get("sort");
 
 document.getElementById("h1sub").textContent =
-  `${TOTAL} أداة · ${Object.keys(SUBTITLE).length} تخصص · 6 مجالات + سكيلز وMCP`;
+  `${TOTAL} أداة · ${Object.keys(SUBTITLE).length} تخصص · ${AORDER.length-2} مجالات + سكيلز وMCP + وكلاء الكود`;
 
 document.getElementById("stats").innerHTML =
   `<div class="stat">إجمالي<b>${TOTAL}</b></div>` +
@@ -431,7 +431,7 @@ function render(){
     html += `</section>`;
   });
   document.getElementById("content").innerHTML = html || `<div class="empty">مفيش حاجة بالفلتر ده. جرّب كلمة تانية أو صفّر الفلاتر.</div>`;
-  document.getElementById("shown").textContent = `بيعرض ${list.length} من ${TOTAL} — ${Object.keys(SUBTITLE).length} تخصص في ${AORDER.length-1} مجالات + سكيلز وMCP`;
+  document.getElementById("shown").textContent = `بيعرض ${list.length} من ${TOTAL} — ${Object.keys(SUBTITLE).length} تخصص في ${AORDER.length-2} مجالات + سكيلز وMCP + وكلاء الكود`;
   document.getElementById("up").classList.toggle("show", window.scrollY>600);
 }
 
