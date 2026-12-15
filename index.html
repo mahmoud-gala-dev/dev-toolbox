@@ -686,6 +686,8 @@ code,pre,kbd,samp,.mono,.num,.stat b,.area-head .cnt,.tile .cnt,.repo,.meta b{
   .top:not(.hero-banner){border-radius:16px;padding:18px 14px}
 }
 
+.nw{white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -815,8 +817,8 @@ function syncURL(){
   history.replaceState(null, "", location.pathname + (qs ? "?"+qs : ""));
 }
 
-document.getElementById("h1sub").textContent =
-  `${TOTAL} أداة · ${Object.keys(SUBTITLE).length} تخصص · ${AORDER.length-2} مجالات + سكيلز وMCP + وكلاء الكود`;
+document.getElementById("h1sub").innerHTML =
+  `${TOTAL} أداة · ${Object.keys(SUBTITLE).length} تخصص · ${AORDER.length-2} مجالات + سكيلز وMCP <span class="nw">+ وكلاء الكود</span>`;
 
 document.getElementById("stats").innerHTML =
   `<div class="stat">إجمالي<b>${TOTAL}</b></div>` +
