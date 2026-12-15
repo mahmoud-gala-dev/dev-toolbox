@@ -1,0 +1,250 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقرير فحص الموقع — https://mahmoud-gala-dev.github.io</title>
+<style>
+:root{--bg:#0a0f18;--card:#111a28;--line:#22314a;--txt:#e9eff8;--muted:#96a3bd;--dim:#6d7b96;--ok:#34e3bd;--bad:#ff8fa8;--acc:#7c8cff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 90% -10%,#16233a,transparent 60%),var(--bg);color:var(--txt);
+font-family:"Alexandria",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 18px 60px}
+header.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between;
+padding:18px 20px;border:1px solid rgba(255,255,255,.09);border-radius:18px;
+background:linear-gradient(160deg,#101a2c,#0b1421)}
+h1{font-size:clamp(20px,2.6vw,28px);margin:0}
+.sub{color:var(--muted);font-size:13px;margin:4px 0 0;word-break:break-all}
+.mode{font-size:12.5px;color:var(--ok);border:1px solid rgba(52,227,189,.35);border-radius:999px;padding:4px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:12.5px}
+.kpi.bad b{color:var(--bad)} .kpi.good b{color:var(--ok)}
+h2{font-size:17px;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.card{display:grid;grid-template-columns:260px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);
+border-radius:16px;padding:12px;margin-bottom:12px}
+.card.bad{border-color:rgba(255,143,168,.45)}
+.thumb{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0a0f18}
+.thumb img{display:block;width:100%;height:auto}
+.thumb.sm{width:220px;align-self:start}
+.card h3{margin:0 0 4px;font-size:15px}
+.u{color:var(--dim);font-size:11.5px;margin:0 0 8px;word-break:break-all;font-family:"JetBrains Mono",ui-monospace,monospace}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.pill{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pill.ok{color:var(--ok);border-color:rgba(52,227,189,.35)}
+.pill.no{color:var(--bad);border-color:rgba(255,143,168,.4)}
+.err{color:var(--bad);font-size:12px;margin:6px 0}
+details{margin-top:6px;font-size:12px;color:var(--muted)}
+summary{cursor:pointer;color:var(--acc)}
+details ul{margin:6px 0 0;padding-inline-start:18px}
+details li{margin-bottom:4px;word-break:break-all;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px}
+.step{display:grid;grid-template-columns:34px 1fr 220px;gap:12px;align-items:start;background:var(--card);
+border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.step.bad{border-color:rgba(255,143,168,.45)}
+.step .n{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(124,140,255,.18);
+color:#cfd8ff;font-size:13px;font-variant-numeric:tabular-nums}
+.step h4{margin:0 0 2px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;word-break:break-all}
+th{color:var(--muted);font-weight:600;font-size:12px}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{margin-top:34px;color:var(--dim);font-size:11.5px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:760px){
+ .card{grid-template-columns:1fr}.thumb.sm{width:100%}
+ .step{grid-template-columns:30px 1fr}.step .thumb.sm{grid-column:1/-1}
+}
+</style></head><body><div class="wrap">
+<header class="top">
+  <div>
+    <h1>تقرير فحص الموقع ورحلة المستخدم</h1>
+    <p class="sub">https://mahmoud-gala-dev.github.io/dev-toolbox/</p>
+  </div>
+  <div style="text-align:end">
+    <span class="mode">زحف تلقائي + رحلة مستخدم</span>
+    <p class="sub">بدأ 2026-12-15T15:56:39Z · خلص 2026-12-15T15:56:47Z</p>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="kpi"><b>8</b><span>صفحة اتفحصت</span></div>
+  <div class="kpi good"><b>2/2</b><span>خطوة في الرحلة نجحت</span></div>
+  <div class="kpi good"><b>0</b><span>خطأ كونسول</span></div>
+  <div class="kpi good"><b>0</b><span>طلب فشل أو رد خطأ</span></div>
+  <div class="kpi good"><b>0/12</b><span>لينك مكسور من اللي اتفحص</span></div>
+  <div class="kpi"><b>94</b><span>متوسط زمن التحميل (ms)</span></div>
+  <div class="kpi"><b>211</b><span>أبطأ صفحة (ms)</span></div>
+</div>
+
+<h2>الرحلة خطوة بخطوة</h2>
+<article class="step good">
+    <div class="n">1</div>
+    <div class="body">
+      <h4>مرجع أدوات المطوّر</h4>
+      <p class="u">nav-click → https://mahmoud-gala-dev.github.io/dev-toolbox/index.html</p>
+      <p class="facts">
+        <span class="pill ok">تمام</span>
+        <span class="pill">74 ms</span>
+        
+      </p>
+      
+      
+      
+    </div>
+    <a class="thumb sm" href="shots/step-01-nav.jpg" target="_blank" rel="noopener"><img src="shots/step-01-nav.jpg" alt=""></a>
+  </article><article class="step good">
+    <div class="n">2</div>
+    <div class="body">
+      <h4>الأقسام</h4>
+      <p class="u">in-page jump → https://mahmoud-gala-dev.github.io/dev-toolbox/index.html</p>
+      <p class="facts">
+        <span class="pill ok">تمام</span>
+        <span class="pill">56 ms</span>
+        
+      </p>
+      
+      
+      
+    </div>
+    <a class="thumb sm" href="shots/step-02-nav.jpg" target="_blank" rel="noopener"><img src="shots/step-02-nav.jpg" alt=""></a>
+  </article>
+
+<h2>الصفحات</h2>
+<article class="card good">
+    <a class="thumb" href="shots/01-dev-toolbox.jpg" target="_blank" rel="noopener"><img src="shots/01-dev-toolbox.jpg" alt=""></a>
+    <div class="meta">
+      <h3>مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات</h3>
+      <p class="u">https://mahmoud-gala-dev.github.io/dev-toolbox/</p>
+      <p class="facts">
+        <span class="pill ok">HTTP 200</span>
+        <span class="pill">تحميل 211 ms</span>
+        <span class="pill">TTFB 34ms</span><span class="pill">24.7 KB</span><span class="pill">8 ملف</span>
+        <span class="pill ok">نضيفة</span>
+      </p>
+      
+      
+      
+      
+    </div>
+  </article><article class="card good">
+    <a class="thumb" href="shots/02-dev-toolbox_index.html.jpg" target="_blank" rel="noopener"><img src="shots/02-dev-toolbox_index.html.jpg" alt=""></a>
+    <div class="meta">
+      <h3>مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات</h3>
+      <p class="u">https://mahmoud-gala-dev.github.io/dev-toolbox/index.html</p>
+      <p class="facts">
+        <span class="pill ok">HTTP 200</span>
+        <span class="pill">تحميل 88 ms</span>
+        <span class="pill">TTFB 15ms</span><span class="pill">24.7 KB</span><span class="pill">8 ملف</span>
+        <span class="pill ok">نضيفة</span>
+      </p>
+      
+      
+      
+      
+    </div>
+  </article><article class="card good">
+    <a class="thumb" href="shots/03-dev-toolbox_index.html.jpg" target="_blank" rel="noopener"><img src="shots/03-dev-toolbox_index.html.jpg" alt=""></a>
+    <div class="meta">
+      <h3>مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات</h3>
+      <p class="u">https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=video</p>
+      <p class="facts">
+        <span class="pill ok">HTTP 200</span>
+        <span class="pill">تحميل 80 ms</span>
+        <span class="pill">TTFB 15ms</span><span class="pill">24.7 KB</span><span class="pill">9 ملف</span>
+        <span class="pill ok">نضيفة</span>
+      </p>
+      
+      
+      
+      
+    </div>
+  </article><article class="card good">
+    <a class="thumb" href="shots/04-dev-toolbox_index.html.jpg" target="_blank" rel="noopener"><img src="shots/04-dev-toolbox_index.html.jpg" alt=""></a>
+    <div class="meta">
+      <h3>مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات</h3>
+      <p class="u">https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=web</p>
+      <p class="facts">
+        <span class="pill ok">HTTP 200</span>
+        <span class="pill">تحميل 74 ms</span>
+        <span class="pill">TTFB 13ms</span><span class="pill">24.7 KB</span><span class="pill">9 ملف</span>
+        <span class="pill ok">نضيفة</span>
+      </p>
+      
+      
+      
+      
+    </div>
+  </article><article class="card good">
+    <a class="thumb" href="shots/05-dev-toolbox_index.html.jpg" target="_blank" rel="noopener"><img src="shots/05-dev-toolbox_index.html.jpg" alt=""></a>
+    <div class="meta">
+      <h3>مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات</h3>
+      <p class="u">https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=docs</p>
+      <p class="facts">
+        <span class="pill ok">HTTP 200</span>
+        <span class="pill">تحميل 73 ms</span>
+        <span class="pill">TTFB 11ms</span><span class="pill">24.7 KB</span><span class="pill">9 ملف</span>
+        <span class="pill ok">نضيفة</span>
+      </p>
+      
+      
+      
+      
+    </div>
+  </article><article class="card good">
+    <a class="thumb" href="shots/06-dev-toolbox_index.html.jpg" target="_blank" rel="noopener"><img src="shots/06-dev-toolbox_index.html.jpg" alt=""></a>
+    <div class="meta">
+      <h3>مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات</h3>
+      <p class="u">https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=front</p>
+      <p class="facts">
+        <span class="pill ok">HTTP 200</span>
+        <span class="pill">تحميل 73 ms</span>
+        <span class="pill">TTFB 11ms</span><span class="pill">24.7 KB</span><span class="pill">9 ملف</span>
+        <span class="pill ok">نضيفة</span>
+      </p>
+      
+      
+      
+      
+    </div>
+  </article><article class="card good">
+    <a class="thumb" href="shots/07-dev-toolbox_index.html.jpg" target="_blank" rel="noopener"><img src="shots/07-dev-toolbox_index.html.jpg" alt=""></a>
+    <div class="meta">
+      <h3>مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات</h3>
+      <p class="u">https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=back</p>
+      <p class="facts">
+        <span class="pill ok">HTTP 200</span>
+        <span class="pill">تحميل 74 ms</span>
+        <span class="pill">TTFB 12ms</span><span class="pill">24.7 KB</span><span class="pill">9 ملف</span>
+        <span class="pill ok">نضيفة</span>
+      </p>
+      
+      
+      
+      
+    </div>
+  </article><article class="card good">
+    <a class="thumb" href="shots/08-dev-toolbox_index.html.jpg" target="_blank" rel="noopener"><img src="shots/08-dev-toolbox_index.html.jpg" alt=""></a>
+    <div class="meta">
+      <h3>مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات</h3>
+      <p class="u">https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=uiux</p>
+      <p class="facts">
+        <span class="pill ok">HTTP 200</span>
+        <span class="pill">تحميل 78 ms</span>
+        <span class="pill">TTFB 13ms</span><span class="pill">24.7 KB</span><span class="pill">9 ملف</span>
+        <span class="pill ok">نضيفة</span>
+      </p>
+      
+      
+      
+      
+    </div>
+  </article>
+
+<h2>الروابط</h2>
+<table><thead><tr><th>الرابط</th><th>الحالة</th><th>النوع</th></tr></thead><tbody>
+<tr><td>https://mahmoud-gala-dev.github.io/dev-toolbox/index.html</td><td class="num">200</td><td>داخلي</td></tr><tr><td>https://mahmoud-gala-dev.github.io/dev-toolbox/index.html#sections</td><td class="num">200</td><td>داخلي</td></tr><tr><td>https://github.com/mahmoud-gala-dev/dev-toolbox</td><td class="num">200</td><td>خارجي</td></tr><tr><td>https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=video</td><td class="num">200</td><td>داخلي</td></tr><tr><td>https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=web</td><td class="num">200</td><td>داخلي</td></tr><tr><td>https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=docs</td><td class="num">200</td><td>داخلي</td></tr><tr><td>https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=front</td><td class="num">200</td><td>داخلي</td></tr><tr><td>https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=back</td><td class="num">200</td><td>داخلي</td></tr><tr><td>https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=uiux</td><td class="num">200</td><td>داخلي</td></tr><tr><td>https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=agent</td><td class="num">200</td><td>داخلي</td></tr><tr><td>https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=agents</td><td class="num">200</td><td>داخلي</td></tr><tr><td>https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=ai</td><td class="num">200</td><td>داخلي</td></tr>
+</tbody></table>
+
+<footer>
+اتعمل بـ Playwright — مفتوح المصدر ومجاني. السكربت بيلف على الموقع، بيمشي رحلة، وبيسجل الأخطاء واللقطات والأزمنة.
+بيشتغل محليًا أو على GitHub Actions بالدقايق المجانية. مفيش أي خدمة مدفوعة.
+</footer>
+</div></body></html>

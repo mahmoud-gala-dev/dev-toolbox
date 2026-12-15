@@ -1,0 +1,143 @@
+{
+  "started": "2026-12-15T15:56:59Z",
+  "finished": "2026-12-15T15:57:01Z",
+  "mode": "crawl",
+  "start": "http://127.0.0.1:8765/broken.html",
+  "origin": "http://127.0.0.1:8765",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "pages": [
+    {
+      "url": "http://127.0.0.1:8765/broken.html",
+      "depth": 0,
+      "status": 200,
+      "title": "صفحة اختبار — فيها أخطاء مقصودة",
+      "ms": 43,
+      "timings": {
+        "ttfb": 11,
+        "domContentLoaded": 37,
+        "load": 43,
+        "transferKB": 1.5,
+        "resources": 2,
+        "fcp": 76
+      },
+      "shot": "shots/01-broken.html.jpg",
+      "console": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "at": "2026-12-15T15:56:59Z"
+        },
+        {
+          "text": "خطأ كونسول متعمد من صفحة الاختبار",
+          "at": "2026-12-15T15:56:59Z"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "at": "2026-12-15T15:56:59Z"
+        }
+      ],
+      "warnings": [],
+      "failed": [],
+      "http": [
+        {
+          "url": "http://127.0.0.1:8765/missing-image.png",
+          "status": 404,
+          "type": "image"
+        },
+        {
+          "url": "http://127.0.0.1:8765/missing-json.json",
+          "status": 404,
+          "type": "fetch"
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8765/nope-page.html",
+      "depth": 1,
+      "status": 404,
+      "title": "Error response",
+      "ms": 25,
+      "timings": {
+        "ttfb": 11,
+        "domContentLoaded": 25,
+        "load": 25,
+        "transferKB": 0.8,
+        "resources": 0,
+        "fcp": 40
+      },
+      "shot": "shots/02-nope-page.html.jpg",
+      "console": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+          "at": "2026-12-15T15:57:00Z"
+        }
+      ],
+      "warnings": [],
+      "failed": [],
+      "http": [
+        {
+          "url": "http://127.0.0.1:8765/nope-page.html",
+          "status": 404,
+          "type": "document"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "kind": "form-submit",
+      "label": "نموذج بحث/فلتر آمن (GET)",
+      "url": "http://127.0.0.1:8765/broken.html",
+      "console": [],
+      "warnings": [],
+      "failed": [],
+      "http": [],
+      "landed": "http://127.0.0.1:8765/search.html?q=test",
+      "ok": true,
+      "timings": {
+        "ttfb": 6,
+        "domContentLoaded": 22,
+        "load": 23,
+        "transferKB": 0.8,
+        "resources": 0,
+        "fcp": 28
+      },
+      "shot": "shots/step-01-form.jpg"
+    }
+  ],
+  "links": [
+    {
+      "url": "http://127.0.0.1:8765/nope-page.html",
+      "status": 404,
+      "error": null,
+      "internal": true
+    },
+    {
+      "url": "https://httpbin.org/status/404",
+      "status": 404,
+      "error": null,
+      "internal": false
+    },
+    {
+      "url": "https://example.com/",
+      "status": 200,
+      "error": null,
+      "internal": false
+    }
+  ],
+  "totals": {
+    "pages": 2,
+    "steps": 1,
+    "stepsOk": 1,
+    "consoleErrors": 4,
+    "failedReq": 0,
+    "httpErr": 3,
+    "brokenLinks": 2,
+    "linksChecked": 3,
+    "avgLoad": 34,
+    "slowest": 43
+  }
+}

@@ -1,0 +1,1 @@
+{"name":"site-journey-checker","private":true,"version":"1.0.0","type":"module","description":"Free site and user-journey checker built on Playwright","license":"MIT","scripts":{"check":"node check.mjs","record":"node record.mjs"},"dependencies":{"playwright":"^1.49.0"}}

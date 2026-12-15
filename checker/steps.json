@@ -1,0 +1,16 @@
+{
+  "name": "رحلة مسجلة",
+  "start": "https://mahmoud-gala-dev.github.io/dev-toolbox/",
+  "steps": [
+    {
+      "action": "click",
+      "selector": "text=مرجع أدوات المطوّر",
+      "label": "مرجع أدوات المطوّر"
+    },
+    {
+      "action": "click",
+      "selector": "text=الأقسام",
+      "label": "الأقسام"
+    }
+  ]
+}

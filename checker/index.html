@@ -1,0 +1,535 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فاحص الموقع ورحلة المستخدم — مرجع أدوات المطوّر</title>
+<meta name="description" content="فاحص مجاني مبني على Playwright: بيلف على موقعك، بيمشي رحلة مستخدم، وبيطلع تقرير باللقطات وأخطاء الكونسول والروابط المكسورة وأزمنة التحميل.">
+<style>
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/alexandria-600-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/alexandria-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/alexandria-700-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/alexandria-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/jetbrains-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/jetbrains-mono-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/alexandria-400-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/alexandria-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/alexandria-500-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/alexandria-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ================= v2 design layer — "control room at night" ================= */
+:root{--bg:#06080f;--card:#0f1524;--card2:#121a2c;--line:#1d2740;--line2:#2b3a5c;
+--txt:#eef2fb;--muted:#9aa8c4;--dim:#6b7a99;--acc:#37e6c2;--acc2:#7c8cff;--acc3:#ffb35c;--pink:#ff8fb1;
+--grad:linear-gradient(100deg,#37e6c2 0%,#7c8cff 48%,#ff8fb1 100%);
+--gradsoft:linear-gradient(160deg,rgba(55,230,194,.16),rgba(124,140,255,.10) 45%,rgba(255,143,177,.10));
+--hair:linear-gradient(90deg,transparent,rgba(55,230,194,.55),rgba(124,140,255,.55),transparent)}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);font-family:"Alexandria","Segoe UI",Tahoma,Arial,sans-serif;letter-spacing:0}
+body::before{content:"";position:fixed;inset:-20% -10% auto -10%;height:120vh;z-index:-2;pointer-events:none;
+background:
+ radial-gradient(52vw 40vh at 78% -8%,rgba(124,140,255,.30),transparent 62%),
+ radial-gradient(44vw 34vh at 14% 2%,rgba(55,230,194,.22),transparent 60%),
+ radial-gradient(40vw 30vh at 52% 18%,rgba(255,143,177,.13),transparent 64%),
+ radial-gradient(70vw 50vh at 50% 120%,rgba(124,140,255,.10),transparent 70%);
+filter:saturate(115%);animation:auroraDrift 34s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.55'/></svg>")}
+@keyframes auroraDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2.5%,2%,0) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* ---- shared hero atoms ---- */
+.top{position:relative;padding-top:30px}
+.top::before{content:"";position:absolute;inset:auto 0 -1px 0;height:1px;background:var(--hair);opacity:.5}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:#c9d6f2;letter-spacing:.4px;
+padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.035);backdrop-filter:blur(6px)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(55,230,194,.16)}
+h1{font-size:clamp(25px,4.2vw,46px);line-height:1.16;letter-spacing:-.7px;font-weight:700;margin:14px 0 10px}
+h1 #h1sub,#h1sub{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:15px;color:#b9c6e2;max-width:70ch;line-height:1.85}
+.btn{border-radius:11px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{border-color:transparent;background:var(--grad);color:#07131a;font-weight:600;
+box-shadow:0 10px 30px -12px rgba(124,140,255,.75)}
+.btn.primary:hover{box-shadow:0 14px 36px -10px rgba(55,230,194,.6)}
+.btn.ghost{background:rgba(255,255,255,.03)}
+
+/* ---- console stat band ---- */
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stat{position:relative;display:flex;align-items:baseline;gap:8px;font-size:11.5px;color:var(--muted);
+padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+font-variant-numeric:tabular-nums}
+.stat b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:17px;font-weight:600;
+background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.3px}
+.stat.areastat b{font-size:15px}
+.stat:hover{border-color:rgba(55,230,194,.45)}
+
+/* ---- cards ---- */
+#content .card{position:relative;border-radius:16px;border:1px solid var(--line);
+background:linear-gradient(180deg,rgba(18,26,44,.92),rgba(12,17,29,.92));
+overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .25s ease}
+#content .card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--grad);opacity:.0;transition:opacity .25s ease}
+#content .card:hover{transform:translateY(-3px);border-color:rgba(124,140,255,.5);
+box-shadow:0 18px 44px -22px rgba(55,230,194,.55),0 8px 24px -18px rgba(0,0,0,.9)}
+#content .card:hover::before{opacity:1}
+.area-head h2{font-size:20px;letter-spacing:-.3px}
+.area-head .cnt{font-family:ui-monospace,Menlo,monospace;color:var(--acc);font-size:12px}
+.subhead h3{font-size:13.5px;color:#dbe6fb}
+.subhead{border-top:1px solid rgba(255,255,255,.05);margin-top:14px;padding-top:10px}
+.chip{border-radius:999px;transition:all .16s ease}
+.chip.on{background:var(--grad);color:#07131a;border-color:transparent;font-weight:600}
+.chip:hover{border-color:rgba(55,230,194,.5)}
+.searchbox{border-radius:12px;border:1px solid var(--line2);background:rgba(10,14,25,.8)}
+.searchbox:focus-within{border-color:rgba(55,230,194,.6);box-shadow:0 0 0 3px rgba(55,230,194,.12)}
+.tag{border-radius:8px}
+
+/* ---- library page ---- */
+.back{color:#9fe9dd}
+.glance{border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(18,26,44,.95),rgba(11,16,28,.95));
+box-shadow:0 20px 50px -34px rgba(55,230,194,.5)}
+.glance span{color:var(--acc);letter-spacing:.4px}
+.glance p code{font-variant-numeric:tabular-nums}
+.pbar{border-radius:16px;border:1px solid rgba(124,140,255,.4);background:var(--gradsoft),linear-gradient(180deg,rgba(18,26,44,.9),rgba(11,16,28,.9))}
+.pbar .t b{color:#eaf6ff}
+section{border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(17,24,40,.92),rgba(11,16,28,.94));
+box-shadow:0 16px 40px -34px rgba(0,0,0,.9)}
+section h2{font-size:15px;letter-spacing:-.2px}
+section h2 .n{background:var(--grad);color:#07131a;font-weight:700}
+pre{border-radius:12px;border-color:var(--line2);background:#080d17}
+.copy{background:rgba(55,230,194,.14);border-color:rgba(55,230,194,.4);color:#bff6ea}
+.copy:hover{background:rgba(55,230,194,.26)}
+.box.yes{border-color:rgba(55,230,194,.35);background:rgba(55,230,194,.06)}
+.box.no{border-color:rgba(255,143,177,.3);background:rgba(255,143,177,.05)}
+.sibs a{border-radius:10px;background:rgba(255,255,255,.03)}
+footer{border-top:1px solid var(--line)}
+.up{border-radius:12px;border-color:var(--line2);background:rgba(12,18,30,.9)}
+@media(max-width:980px){
+  h1{letter-spacing:-.3px}
+  .lede{font-size:14.5px}
+  .stats{gap:6px}
+  .stat{padding:8px 11px;font-size:11px}
+  #content .card:hover{transform:none}
+}
+
+
+/* ================= v3 — circuit hero + per-area identity ================= */
+}
+50%{opacity:1;transform:scale(1.45)}}
+50%{opacity:1;transform:scale(1.6)}}
+@media (prefers-reduced-motion:reduce){
+ }
+
+/* per-area accent */
+.area{--ac:#34e3bd;position:relative}
+#area-video{--ac:#ff7fa8}#area-web{--ac:#34e3bd}#area-docs{--ac:#7c8cff}
+#area-front{--ac:#ffb347}#area-back{--ac:#4fc3ff}#area-uiux{--ac:#d9a7ff}
+#area-agent{--ac:#79f0a3}#area-agents{--ac:#ffd166}#area-ai{--ac:#f0abfc}
+.area::before{content:"";position:absolute;inset-block:14px;inset-inline-start:0;width:2px;border-radius:2px;
+background:linear-gradient(180deg,var(--ac),transparent 85%);opacity:.55}
+.area-head h2{display:inline-flex;align-items:center;gap:10px;color:#fff}
+.area-head h2::after{content:"";width:22px;height:3px;border-radius:2px;background:var(--ac);box-shadow:0 0 16px var(--ac)}
+.area-head .cnt{color:var(--ac)}
+.area .subhead h3{color:var(--ac);opacity:.95}
+.area .card::before{background:linear-gradient(90deg,transparent,var(--ac),transparent)}
+.area .card:hover{border-color:var(--ac);box-shadow:0 18px 44px -22px var(--ac),0 8px 24px -18px rgba(0,0,0,.9)}
+.area .card .tag.link:hover{border-color:var(--ac)}
+
+/* chips carry the area colour */
+.chip[data-area="video"]{--ac:#ff7fa8}.chip[data-area="web"]{--ac:#34e3bd}.chip[data-area="docs"]{--ac:#7c8cff}
+.chip[data-area="front"]{--ac:#ffb347}.chip[data-area="back"]{--ac:#4fc3ff}.chip[data-area="uiux"]{--ac:#d9a7ff}
+.chip[data-area="agent"]{--ac:#79f0a3}.chip[data-area="agents"]{--ac:#ffd166}.chip[data-area="ai"]{--ac:#f0abfc}
+.chip[data-area]{border-color:rgba(255,255,255,.14)}
+.chip[data-area] .n{color:var(--ac)}
+.chip[data-area]:hover{border-color:var(--ac);color:#fff}
+.chip[data-area].on{background:linear-gradient(100deg,var(--ac),#7c8cff);color:#07131a;border-color:transparent}
+.chip[data-area].on .n{color:#07131a;opacity:.75}
+
+/* ================= v6 — display font, site header, site footer ================= */
+:root{--display:"Alexandria","Alexandria",system-ui,sans-serif;
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--maxw:1180px;--bar:58px}
+body{padding-top:var(--bar)}
+h1,h2,h3,.tile .tname,.brand .bname,.area-head h2,.sitefoot b,.sitefoot h4{font-family:var(--display);font-weight:700;letter-spacing:-.3px}
+.stat b,.cnt,.pg,.pginfo,.glance code,.repo,.tcount,.chip .n,.pbody code,pre code,.eyebrow{
+font-family:var(--mono);font-variant-numeric:tabular-nums}
+.lede,p,li,.what,.tile .tsub{font-family:"Alexandria",system-ui,sans-serif}
+
+/* ---- site header ---- */
+.sitebar{position:fixed;inset-block-start:0;inset-inline:0;z-index:60;height:var(--bar);
+background:rgba(6,8,15,.72);backdrop-filter:blur(14px) saturate(140%);
+border-block-end:1px solid rgba(255,255,255,.07)}
+.sitebar .sbw{max-width:var(--maxw);margin:0 auto;height:100%;padding:0 16px;display:flex;align-items:center;gap:14px}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--txt);min-width:0}
+.brand .mark{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;
+border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,rgba(55,230,194,.18),rgba(124,140,255,.16))}
+.brand .mark svg{width:17px;height:17px;stroke:#c9fff4;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand .bname{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snav{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
+.snav a{font-size:13px;color:#c3d0e8;text-decoration:none;padding:7px 11px;border-radius:9px;white-space:nowrap}
+.snav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.snav a.cta{border:1px solid rgba(55,230,194,.45);color:#c9fff4;background:rgba(55,230,194,.1)}
+.snav a.cta:hover{background:rgba(55,230,194,.2)}
+.sbtn{display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;
+border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#dbe6fb;cursor:pointer}
+.sbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+
+/* ---- site footer ---- */
+.sitefoot{margin-top:34px;border-block-start:1px solid rgba(255,255,255,.08);
+background:linear-gradient(180deg,rgba(9,13,22,.6),rgba(6,8,15,.9))}
+.sitefoot .fw{max-width:var(--maxw);margin:0 auto;padding:28px 16px 34px;display:grid;
+grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:22px}
+.sitefoot .mark{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;
+border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,rgba(55,230,194,.18),rgba(124,140,255,.16));margin-bottom:8px}
+.sitefoot .mark svg{width:15px;height:15px;stroke:#c9fff4;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sitefoot b{font-size:14px;display:block;margin-bottom:6px}
+.sitefoot h4{font-size:12px;color:var(--acc);margin:0 0 8px;letter-spacing:.4px}
+.sitefoot p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+.sitefoot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sitefoot ul a{font-size:12.5px;color:#c3d0e8;text-decoration:none}
+.sitefoot ul a:hover{color:#fff;text-decoration:underline}
+.sitefoot .flast{max-width:var(--maxw);margin:0 auto;padding:0 16px 22px;display:flex;gap:14px;flex-wrap:wrap;
+align-items:center;justify-content:space-between;font-size:11.5px;color:var(--dim)}
+.sitefoot .flast .dots{display:flex;gap:6px}
+.sitefoot .flast .dot{width:7px;height:7px;border-radius:50%}
+
+@media(max-width:900px){
+  .sitefoot .fw{grid-template-columns:1fr 1fr;gap:18px}
+}
+@media(max-width:680px){
+  :root{--bar:54px}
+  .brand .bname{font-size:13.5px}
+  .snav a{display:none}
+  .snav a.cta{display:inline-block;font-size:12px;padding:6px 9px}
+  .sbtn{display:inline-flex}
+  .sitefoot .fw{grid-template-columns:1fr;gap:16px;padding:22px 14px 26px}
+}
+
+/* v6 fixes */
+.brand{flex:0 1 auto;min-width:0;max-width:56%}
+.brand .mark{flex:0 0 auto}
+.brand .bname{font-size:14.5px}
+.snav{flex:0 0 auto}
+h1{line-height:1.12}
+h1 #h1sub{display:block;font-size:.62em;letter-spacing:-.6px;line-height:1.35}
+@media(max-width:680px){
+  .brand{max-width:46%}
+  .brand .bname{font-size:12.5px}
+  h1 #h1sub{font-size:.52em;letter-spacing:-.2px}
+}
+
+.sitefoot bdi{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+
+/* ================= v7 — Alexandria for every string + a real hero banner ================= */
+
+/* --- one typeface for all text; mono only for numbers and code --- */
+body,button,input,select,textarea,
+.lede,p,li,.what,.tile .tsub,.glance p,.glance span,.area-head h2,.tile .tname,
+.sitefoot p,.sitefoot a,.sitefoot li,.meta,.eyebrow,.badge,.links a,.pg,.tag,.k{
+  font-family:"Alexandria",system-ui,"Segoe UI",Tahoma,sans-serif;
+}
+code,pre,kbd,samp,.mono,.num,.stat b,.area-head .cnt,.tile .cnt,.repo,.meta b{
+  font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-variant-numeric:tabular-nums;
+}
+
+/* --- banner shell --- */
+.top.hero-banner{
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:16px 0 10px;
+  padding:clamp(28px,3.4vw,58px) clamp(20px,3.2vw,56px) clamp(16px,2vw,26px);
+  border-radius:clamp(20px,2.2vw,34px);
+  border:1px solid rgba(255,255,255,.09);
+  background:
+    radial-gradient(130% 120% at 92% -18%,rgba(124,140,255,.34),transparent 58%),
+    radial-gradient(100% 130% at 4% -6%,rgba(52,227,189,.24),transparent 55%),
+    radial-gradient(90% 120% at 46% 128%,rgba(255,127,168,.18),transparent 62%),
+    linear-gradient(158deg,#101a2e 0%,#0a1220 46%,#0c1526 100%);
+  box-shadow:
+    0 60px 140px -70px rgba(52,227,189,.55),
+    0 30px 80px -50px rgba(124,140,255,.5),
+    inset 0 1px 0 rgba(255,255,255,.08);
+}
+.top.hero-banner > *:not(.hb-orb):not(.hb-sheen):not(.hb-stack){position:relative;z-index:1}
+.top.hero-banner::after{
+  content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 100%,rgba(52,227,189,.20),transparent 70%);
+}
+
+/* depth: soft colour fields */
+.hb-orb{position:absolute;border-radius:50%;filter:blur(60px);z-index:-2;pointer-events:none;opacity:.85}
+.hb-orb.o1{width:min(46vw,520px);aspect-ratio:1;top:-18%;right:-8%;
+  background:radial-gradient(circle at 40% 40%,rgba(124,140,255,.75),transparent 66%)}
+.hb-orb.o2{width:min(38vw,420px);aspect-ratio:1;bottom:-26%;left:-6%;
+  background:radial-gradient(circle at 50% 50%,rgba(52,227,189,.70),transparent 66%)}
+.hb-orb.o3{width:min(22vw,240px);aspect-ratio:1;top:34%;left:38%;
+  background:radial-gradient(circle at 50% 50%,rgba(255,127,168,.60),transparent 68%)}
+
+/* depth: light falling across the panel */
+.hb-sheen{position:absolute;inset:-30% -10% auto -10%;height:64%;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 72%);
+  transform:rotate(-5deg);filter:blur(3px)}
+
+/* depth: a stack of glass tool cards */
+.hb-stack{position:absolute;z-index:-1;left:clamp(10px,4vw,64px);top:clamp(28px,5vw,74px);
+  width:clamp(130px,15vw,210px);aspect-ratio:1/1;pointer-events:none;
+  filter:drop-shadow(0 34px 50px rgba(3,8,18,.65))}
+.hb-stack i{position:absolute;inset:0;border-radius:22px;border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 55%,rgba(255,255,255,.07));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.hb-stack i:nth-child(1){transform:translate(-22px,26px) rotate(-12deg);opacity:.45}
+.hb-stack i:nth-child(2){transform:translate(-10px,12px) rotate(-6deg);opacity:.7}
+.hb-stack i:nth-child(3){display:grid;grid-template-rows:34% 1fr;gap:10px;padding:14px}
+.hb-stack .cap{border-radius:12px;
+  background:linear-gradient(120deg,rgba(52,227,189,.92),rgba(124,140,255,.85));
+  box-shadow:0 10px 30px -10px rgba(52,227,189,.8)}
+.hb-stack .rows{display:grid;gap:9px;align-content:start}
+.hb-stack .rows b{display:block;height:9px;border-radius:6px;background:rgba(255,255,255,.24)}
+.hb-stack .rows b:nth-child(2){width:78%}
+.hb-stack .rows b:nth-child(3){width:54%;background:rgba(255,255,255,.14)}
+
+/* --- the copy inside the banner --- */
+.hero-banner h1{
+  font-size:clamp(29px,4.2vw,58px);line-height:1.1;letter-spacing:-1.2px;
+  margin:clamp(10px,1.4vw,18px) 0 0;max-width:19ch;
+  text-shadow:0 24px 60px rgba(4,10,22,.6);
+}
+.hero-banner h1 #h1sub{
+  display:block;font-size:.42em;line-height:1.4;letter-spacing:-.3px;margin-top:.5em;
+  background:linear-gradient(92deg,#7df3d4 0%,#9fb0ff 52%,#ff9dbb 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+.hero-banner .lede{max-width:62ch;color:rgba(226,236,248,.82);font-size:clamp(14px,1.15vw,16.5px);line-height:1.9}
+.hero-banner .links{margin-top:clamp(14px,1.8vw,22px)}
+.hero-banner .eyebrow{
+  display:inline-block;padding:6px 13px;border-radius:999px;font-size:12.5px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+.hero-banner .stats{
+  margin-top:clamp(18px,2.4vw,30px);padding:12px 14px;border-radius:16px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.hero-banner .btn.primary{
+  background:linear-gradient(96deg,#34e3bd,#7c8cff 62%,#ff8fb1);
+  color:#06121a;border-color:transparent;
+  box-shadow:0 18px 40px -18px rgba(52,227,189,.85),0 10px 26px -16px rgba(124,140,255,.9);
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .hb-orb.o1{animation:hbFloat 19s ease-in-out infinite}
+  .hb-orb.o2{animation:hbFloat 24s ease-in-out infinite reverse}
+  .hb-orb.o3{animation:hbFloat 30s ease-in-out infinite}
+  @keyframes hbFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-3%,4%,0)}}
+}
+
+@media(max-width:1100px){
+  .hb-stack{width:clamp(110px,13vw,160px);top:clamp(22px,4vw,52px);opacity:.9}
+}
+@media(max-width:900px){
+  .hb-stack{display:none}
+  .hero-banner h1{max-width:none}
+}
+@media(max-width:680px){
+  .top.hero-banner{border-radius:20px;padding:22px 16px 14px;margin:12px 0 8px}
+  .hero-banner h1{font-size:clamp(24px,7.2vw,34px);letter-spacing:-.6px}
+  .hero-banner h1 #h1sub{font-size:.42em}
+  .hero-banner .lede{font-size:14px;line-height:1.85}
+  .hb-orb{filter:blur(38px);opacity:.7}
+  .hb-sheen{height:52%}
+  .hero-banner .stats{border-radius:14px;padding:10px}
+}
+
+/* --- library page header gets the same panel language, without the art --- */
+.top:not(.hero-banner){
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:14px 0 10px;padding:clamp(20px,2.6vw,42px) clamp(18px,2.4vw,40px);
+  border-radius:clamp(16px,2vw,28px);border:1px solid rgba(255,255,255,.08);
+  background:
+    radial-gradient(120% 140% at 92% -30%,rgba(124,140,255,.22),transparent 60%),
+    radial-gradient(90% 120% at 6% 0%,rgba(52,227,189,.14),transparent 58%),
+    linear-gradient(160deg,#0e1729 0%,#0a1120 100%);
+  box-shadow:0 40px 100px -70px rgba(52,227,189,.5),inset 0 1px 0 rgba(255,255,255,.06);
+}
+@media(max-width:680px){
+  .top:not(.hero-banner){border-radius:16px;padding:18px 14px}
+}
+
+.nw{white-space:nowrap}
+
+
+.wrap{max-width:1000px}
+.doc{padding:6px 0 30px}
+.doc h2{font-size:19px;margin:30px 0 10px}
+.doc h3{font-size:15.5px;margin:18px 0 6px}
+.doc p,.doc li{color:var(--txt);font-size:14.5px;line-height:1.95}
+.doc p{max-width:74ch}
+.doc .muted{color:var(--muted)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.mode b{display:block;font-size:15px;margin-bottom:6px}
+.mode span{color:var(--muted);font-size:13px;line-height:1.85}
+.mode .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;
+background:rgba(124,140,255,.18);color:#cfd8ff;font-size:13px;margin-inline-end:8px}
+pre{background:rgba(6,11,20,.72);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.9;direction:ltr;text-align:left;color:#d7e2f2}
+code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px}
+ul.checks{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+ul.checks li{border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13.5px;background:var(--card)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+
+</style></head><body><header class="sitebar"><div class="sbw"><a class="brand" href="../index.html"><span class="mark"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12.5" rx="3"/><path d="M8.6 6.5V5A1.6 1.6 0 0 1 10.2 3.4h3.6A1.6 1.6 0 0 1 15.4 5v1.5"/><path d="M3 11h18"/><circle cx="8" cy="15" r="1.1"/><circle cx="12" cy="15" r="1.1"/></svg></span><span class="bname">مرجع أدوات المطوّر</span></a><nav class="snav"><a href="../index.html#sections">الأقسام</a><a href="../index.html">كل الأدوات</a><a class="cta" href="https://github.com/mahmoud-gala-dev/dev-toolbox" target="_blank" rel="noopener">GitHub ↗</a></nav><a class="sbtn" href="../index.html" aria-label="بحث في الأدوات"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></a></div></header><div aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:radial-gradient(2px 2px at 12% 18%,rgba(55,230,194,.9),transparent 60%),radial-gradient(2px 2px at 82% 12%,rgba(124,140,255,.85),transparent 60%),radial-gradient(1.6px 1.6px at 46% 8%,rgba(255,143,177,.8),transparent 60%),radial-gradient(1.6px 1.6px at 66% 30%,rgba(55,230,194,.7),transparent 60%),radial-gradient(1.4px 1.4px at 24% 38%,rgba(124,140,255,.7),transparent 60%),radial-gradient(1.4px 1.4px at 92% 34%,rgba(255,179,92,.6),transparent 60%)"></div><div class="wrap">
+<div class="top">
+  <a class="back" href="../index.html">→ رجوع لكل الأدوات</a>
+  <h1>فاحص الموقع ورحلة المستخدم</h1>
+  <span class="repo">checker/ · Playwright · مجاني</span>
+  <div class="meta"><span>Chromium حقيقي</span><span>لقطة لكل خطوة</span><span>تقرير HTML</span><span>GitHub Actions</span></div>
+</div>
+
+<div class="doc">
+  <h2>إيه هو</h2>
+  <p>فاحص بيفتح موقعك بمتصفح حقيقي (Chromium عن طريق Playwright)، بيلف على الصفحات، بيمشي رحلة مستخدم،
+  وبيطلّع تقرير واحد فيه لقطة لكل خطوة، أخطاء الكونسول، الطلبات اللي فشلت، الروابط المكسورة، وأزمنة التحميل.</p>
+  <p class="muted">مجاني بالكامل: Playwright مفتوح المصدر، مفيش اشتراك ولا تجربة ولا كارت. بيشتغل على جهازك
+  أو على GitHub Actions بالدقايق المجانية، والتقرير بيتنشر مع الموقع على GitHub Pages.</p>
+
+  <div class="cta">
+    <a class="btn primary" href="report/">شوف آخر تقرير على الموقع ده</a>
+    <a class="btn ghost" href="report-fixture/">تقرير صفحة فيها أخطاء مقصودة (إثبات إنه بيمسك المشاكل)</a>
+  </div>
+
+  <h2>بيعرف رحلة المستخدم إزاي؟ تلات طرق</h2>
+  <div class="modes">
+    <div class="mode"><b><span class="n">1</span>زحف تلقائي</b>
+      <span>من غير أي إعداد. بيدخل الصفحة الرئيسية، بيلف على اللينكات اللي في النافبار والهيدر، بيدوس عليها واحدة واحدة،
+      وبيجرّب النماذج الآمنة بس (GET، من غير باسورد ولا ملفات ولا إيميل). ده اللي بيشتغل افتراضيًا.</span></div>
+    <div class="mode"><b><span class="n">2</span>ملف خطوات</b>
+      <span>بتكتب الرحلة مرة واحدة في ملف JSON: افتح، دوس، اكتب، استنى، توقّع عنصر. وكل مرة تشغّله بيعيد نفس الرحلة
+      بنفس التقرير، فتقدر تقارن بين النسخ.</span></div>
+    <div class="mode"><b><span class="n">3</span>مسجّل</b>
+      <span>بتشغّل المسجّل، بيفتح متصفح، بتدوس وتكتب زي المستخدم العادي، ولما تقفل المتصفح بيحفظ كل خطواتك في ملف خطوات.
+      بعدها تشغّله بالطريقة التانية على طول.</span></div>
+  </div>
+
+  <h3>شكل ملف الخطوات</h3>
+<pre>{
+  "name": "رحلة المستخدم",
+  "start": "https://example.com/",
+  "steps": [
+    { "action": "goto",  "url": "/pricing", "label": "افتح الأسعار" },
+    { "action": "click", "selector": "text=ابدأ" },
+    { "action": "fill",  "selector": "input[name=q]", "value": "react" },
+    { "action": "press", "selector": "input[name=q]", "key": "Enter" },
+    { "action": "expect","selector": "main h1" },
+    { "action": "wait",  "ms": 800 }
+  ]
+}</pre>
+
+  <h2>إزاي تشغّله على جهازك</h2>
+<pre>cd checker
+npm install
+npx playwright install chromium
+
+# 1) زحف تلقائي
+node check.mjs --url https://example.com
+
+# 2) رحلة من ملف خطوات
+node check.mjs --url https://example.com --steps steps.json
+
+# 3) تسجيل رحلة بنفسك (بيفتح متصفح)
+node record.mjs --url https://example.com</pre>
+  <p class="muted">التقرير بيتكتب في <code>checker/report/index.html</code> — افتحه بأي متصفح. الصور في <code>report/shots/</code>
+  والبيانات الخام في <code>report/data.json</code>.</p>
+
+  <h2>على GitHub Actions (من غير ما تسيب جهازك)</h2>
+<pre># .github/workflows/site-check.yml
+# بيشتغل بضغطة من تاب Actions، وكمان كل يوم اثنين ٦ الصبح UTC
+# بيثبّت Chromium، بيشغّل الفاحص، بيرفع التقرير artifact،
+# وبيحفظ التقرير في الريبو فبيتنشر مع الموقع على Pages</pre>
+  <p class="muted">الريبو عام، فدقايق Actions مجانية بالكامل. مفيش أي خدمة خارجية بتتدفع.</p>
+
+  <h2>بيتفحص إيه بالظبط</h2>
+  <ul class="checks">
+    <li>أخطاء الكونسول وأخطاء الجافاسكريبت في كل صفحة</li>
+    <li>طلبات الشبكة اللي فشلت وردود HTTP من 400 وطالع</li>
+    <li>الروابط المكسورة (داخلية وخارجية)</li>
+    <li>زمن التحميل، TTFB، حجم الصفحة، عدد الملفات</li>
+    <li>لقطة شاشة لكل صفحة ولكل خطوة في الرحلة</li>
+    <li>نجاح أو فشل كل خطوة مع سبب الفشل</li>
+  </ul>
+
+  <h2>حدوده (بصراحة)</h2>
+  <p class="muted">مش بيعمل تسجيل فيديو افتراضيًا (تقدر تضيفه في Playwright لو حبيت). مش بيسجّل دخول لحسابك،
+  ومش بيبعت نماذج فيها باسورد أو ملفات أو إيميل — النماذج دي بيقول عليها في التقرير وبس. ومش بديل عن اختبارات الوحدة،
+  ده فحص للرحلة والأخطاء الظاهرة في المتصفح.</p>
+</div>
+
+</div><footer class="sitefoot"><div class="fw"><div><span class="mark"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12.5" rx="3"/><path d="M8.6 6.5V5A1.6 1.6 0 0 1 10.2 3.4h3.6A1.6 1.6 0 0 1 15.4 5v1.5"/><path d="M3 11h18"/><circle cx="8" cy="15" r="1.1"/><circle cx="12" cy="15" r="1.1"/></svg></span><b>مرجع أدوات المطوّر</b><p>848 أداة في 9 قسم، وكل أداة بصفحة كاملة: شرح، أوامر تركيب، وبروميت جاهز.</p></div><div><h4>الأقسام</h4><ul><li><a href="../index.html?area=video">صناعة الفيديو <span style="color:#6b7a99">35</span></a></li><li><a href="../index.html?area=web">تطوير الويب <span style="color:#6b7a99">297</span></a></li><li><a href="../index.html?area=docs">التوثيق وشرح المواقع <span style="color:#6b7a99">40</span></a></li><li><a href="../index.html?area=front">الفرونت إند <span style="color:#6b7a99">101</span></a></li><li><a href="../index.html?area=back">الباك إند <span style="color:#6b7a99">216</span></a></li><li><a href="../index.html?area=uiux">UI / UX <span style="color:#6b7a99">91</span></a></li><li><a href="../index.html?area=agent">سكيلز وبلاجن وMCP <span style="color:#6b7a99">20</span></a></li><li><a href="../index.html?area=agents">وكلاء الكود <span style="color:#6b7a99">4</span></a></li><li><a href="../index.html?area=ai">الذكاء الاصطناعي <span style="color:#6b7a99">44</span></a></li></ul></div><div><h4>الموقع</h4><ul><li><a href="../index.html">كل الأدوات</a></li><li><a href="../checker/index.html">فاحص الموقع ورحلة المستخدم</a></li><li><a href="https://github.com/mahmoud-gala-dev/dev-toolbox" target="_blank" rel="noopener">المستودع على GitHub ↗</a></li><li><a href="../index.html#sections">اختار قسم</a></li></ul></div><div><h4>البيانات والرخصة</h4><p>الأرقام (النجوم، الرخصة، آخر إصدار، النشاط) من GitHub API، مقروءة يوم 15 ديسمبر 2026. الخطوط: <bdi>Alexandria</bdi> لكل النصوص و<bdi>JetBrains Mono</bdi> للأرقام والأكواد، برخصة SIL Open Font License، مستضافة هنا مع ملفات WOFF2 مش من CDN خارجي.</p></div></div><div class="flast"><span class="dots"><span class="dot" style="background:#ff7fa8"></span><span class="dot" style="background:#34e3bd"></span><span class="dot" style="background:#7c8cff"></span><span class="dot" style="background:#ffb347"></span><span class="dot" style="background:#4fc3ff"></span><span class="dot" style="background:#d9a7ff"></span><span class="dot" style="background:#79f0a3"></span><span class="dot" style="background:#ffd166"></span><span class="dot" style="background:#f0abfc"></span></span><span>848 أداة · آخر تحقق 15 ديسمبر 2026</span></div></footer></body></html>

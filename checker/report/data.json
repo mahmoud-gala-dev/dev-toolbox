@@ -1,0 +1,305 @@
+{
+  "started": "2026-12-15T15:56:39Z",
+  "finished": "2026-12-15T15:56:47Z",
+  "mode": "crawl",
+  "start": "https://mahmoud-gala-dev.github.io/dev-toolbox/",
+  "origin": "https://mahmoud-gala-dev.github.io",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "pages": [
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/",
+      "depth": 0,
+      "status": 200,
+      "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
+      "ms": 211,
+      "timings": {
+        "ttfb": 34,
+        "domContentLoaded": 63,
+        "load": 211,
+        "transferKB": 24.7,
+        "resources": 8,
+        "fcp": 508
+      },
+      "shot": "shots/01-dev-toolbox.jpg",
+      "console": [],
+      "warnings": [],
+      "failed": [],
+      "http": []
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html",
+      "depth": 1,
+      "status": 200,
+      "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
+      "ms": 88,
+      "timings": {
+        "ttfb": 15,
+        "domContentLoaded": 37,
+        "load": 88,
+        "transferKB": 24.7,
+        "resources": 8,
+        "fcp": 440
+      },
+      "shot": "shots/02-dev-toolbox_index.html.jpg",
+      "console": [],
+      "warnings": [],
+      "failed": [],
+      "http": []
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=video",
+      "depth": 1,
+      "status": 200,
+      "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
+      "ms": 80,
+      "timings": {
+        "ttfb": 15,
+        "domContentLoaded": 39,
+        "load": 80,
+        "transferKB": 24.7,
+        "resources": 9,
+        "fcp": 420
+      },
+      "shot": "shots/03-dev-toolbox_index.html.jpg",
+      "console": [],
+      "warnings": [],
+      "failed": [],
+      "http": []
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=web",
+      "depth": 1,
+      "status": 200,
+      "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
+      "ms": 74,
+      "timings": {
+        "ttfb": 13,
+        "domContentLoaded": 35,
+        "load": 74,
+        "transferKB": 24.7,
+        "resources": 9,
+        "fcp": 424
+      },
+      "shot": "shots/04-dev-toolbox_index.html.jpg",
+      "console": [],
+      "warnings": [],
+      "failed": [],
+      "http": []
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=docs",
+      "depth": 1,
+      "status": 200,
+      "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
+      "ms": 73,
+      "timings": {
+        "ttfb": 11,
+        "domContentLoaded": 34,
+        "load": 73,
+        "transferKB": 24.7,
+        "resources": 9,
+        "fcp": 408
+      },
+      "shot": "shots/05-dev-toolbox_index.html.jpg",
+      "console": [],
+      "warnings": [],
+      "failed": [],
+      "http": []
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=front",
+      "depth": 1,
+      "status": 200,
+      "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
+      "ms": 73,
+      "timings": {
+        "ttfb": 11,
+        "domContentLoaded": 34,
+        "load": 73,
+        "transferKB": 24.7,
+        "resources": 9,
+        "fcp": 416
+      },
+      "shot": "shots/06-dev-toolbox_index.html.jpg",
+      "console": [],
+      "warnings": [],
+      "failed": [],
+      "http": []
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=back",
+      "depth": 1,
+      "status": 200,
+      "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
+      "ms": 74,
+      "timings": {
+        "ttfb": 12,
+        "domContentLoaded": 34,
+        "load": 74,
+        "transferKB": 24.7,
+        "resources": 9,
+        "fcp": 420
+      },
+      "shot": "shots/07-dev-toolbox_index.html.jpg",
+      "console": [],
+      "warnings": [],
+      "failed": [],
+      "http": []
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=uiux",
+      "depth": 1,
+      "status": 200,
+      "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
+      "ms": 78,
+      "timings": {
+        "ttfb": 13,
+        "domContentLoaded": 37,
+        "load": 78,
+        "transferKB": 24.7,
+        "resources": 9,
+        "fcp": 428
+      },
+      "shot": "shots/08-dev-toolbox_index.html.jpg",
+      "console": [],
+      "warnings": [],
+      "failed": [],
+      "http": []
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "kind": "nav-click",
+      "label": "مرجع أدوات المطوّر",
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html",
+      "console": [],
+      "warnings": [],
+      "failed": [],
+      "http": [],
+      "landed": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html",
+      "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
+      "timings": {
+        "ttfb": 6,
+        "domContentLoaded": 74,
+        "load": 74,
+        "transferKB": 0,
+        "resources": 8,
+        "fcp": 392
+      },
+      "ok": true,
+      "shot": "shots/step-01-nav.jpg"
+    },
+    {
+      "n": 2,
+      "kind": "in-page jump",
+      "label": "الأقسام",
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html#sections",
+      "console": [],
+      "warnings": [],
+      "failed": [],
+      "http": [],
+      "landed": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html",
+      "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
+      "timings": {
+        "ttfb": 4,
+        "domContentLoaded": 39,
+        "load": 56,
+        "transferKB": 0,
+        "resources": 8,
+        "fcp": 376
+      },
+      "ok": true,
+      "shot": "shots/step-02-nav.jpg"
+    }
+  ],
+  "links": [
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html",
+      "status": 200,
+      "error": null,
+      "internal": true
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html#sections",
+      "status": 200,
+      "error": null,
+      "internal": true
+    },
+    {
+      "url": "https://github.com/mahmoud-gala-dev/dev-toolbox",
+      "status": 200,
+      "error": null,
+      "internal": false
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=video",
+      "status": 200,
+      "error": null,
+      "internal": true
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=web",
+      "status": 200,
+      "error": null,
+      "internal": true
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=docs",
+      "status": 200,
+      "error": null,
+      "internal": true
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=front",
+      "status": 200,
+      "error": null,
+      "internal": true
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=back",
+      "status": 200,
+      "error": null,
+      "internal": true
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=uiux",
+      "status": 200,
+      "error": null,
+      "internal": true
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=agent",
+      "status": 200,
+      "error": null,
+      "internal": true
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=agents",
+      "status": 200,
+      "error": null,
+      "internal": true
+    },
+    {
+      "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=ai",
+      "status": 200,
+      "error": null,
+      "internal": true
+    }
+  ],
+  "totals": {
+    "pages": 8,
+    "steps": 2,
+    "stepsOk": 2,
+    "consoleErrors": 0,
+    "failedReq": 0,
+    "httpErr": 0,
+    "brokenLinks": 0,
+    "linksChecked": 12,
+    "avgLoad": 94,
+    "slowest": 211
+  }
+}

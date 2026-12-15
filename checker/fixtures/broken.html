@@ -1,0 +1,22 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>صفحة اختبار — فيها أخطاء مقصودة</title>
+<style>body{font-family:system-ui;background:#0b0e14;color:#e8edf7;padding:30px;line-height:2}
+a{color:#7df3d4}code{background:#1b2434;padding:2px 6px;border-radius:6px}</style></head><body>
+<h1>صفحة اختبار للفاحص</h1>
+<p>الصفحة دي مقصود إنها فيها مشاكل، عشان نتأكد إن الفاحص بيمسكها فعلًا.</p>
+<ul>
+  <li>خطأ كونسول متعمد</li>
+  <li>صورة مش موجودة (404)</li>
+  <li>لينك داخلي مكسور</li>
+  <li>لينك خارجي بيرجع 404</li>
+</ul>
+<p><a href="/nope-page.html">لينك داخلي مكسور</a></p>
+<p><a href="https://httpbin.org/status/404">لينك خارجي بيرجع 404</a></p>
+<p><a href="https://example.com/">لينك سليم</a></p>
+<img src="/missing-image.png" alt="صورة مش موجودة">
+<form method="get" action="/search.html"><input type="text" name="q" placeholder="بحث آمن (GET)"><button>ابحث</button></form>
+<script>
+  console.error('خطأ كونسول متعمد من صفحة الاختبار');
+  fetch('/missing-json.json').catch(()=>{});
+</script>
+</body></html>
