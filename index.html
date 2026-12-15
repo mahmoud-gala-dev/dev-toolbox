@@ -290,7 +290,7 @@ document.getElementById("stats").innerHTML =
   `<div class="stat">إجمالي<b>${TOTAL}</b></div>` +
   AORDER.map(a=>`<div class="stat areastat">${esc(AREA[a])}<b>${DATA.acount[a]}</b></div>`).join("") +
   `<div class="stat">تخصصات<b>${Object.keys(SUBTITLE).length}</b></div>` +
-  `<div class="stat">صفحات كاملة<b>${DATA.items.filter(i=>i.page).length}</b></div>` +
+  `<div class="stat">صفحات كاملة<b>${new Set(DATA.items.filter(i=>i.page).map(i=>i.page)).size}</b></div>` +
   `<div class="stat">آخر تحقق<b>15 ديسمبر 2026</b></div>`;
 
 const chipsEl = document.getElementById("chips");
