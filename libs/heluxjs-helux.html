@@ -210,6 +210,56 @@ footer{border-top:1px solid var(--line)}
   .stat{padding:8px 11px;font-size:11px}
   #content .card:hover{transform:none}
 }
+
+
+/* ================= v3 — circuit hero + per-area identity ================= */
+.heroart{position:relative;margin:20px 0 4px;height:clamp(118px,15vw,186px);
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.heroart svg{width:100%;height:100%;display:block;overflow:visible}
+.heroart.sm{height:96px;margin:12px 0 0;opacity:.5}
+.circuit .trace{fill:none;stroke:url(#cg);stroke-width:1.15;opacity:.42;stroke-linecap:round}
+.circuit .flow{stroke-dasharray:5 12;animation:flowDash 9s linear infinite}
+.circuit .flow.slow{animation-duration:15s;opacity:.3}
+@keyframes flowDash{to{stroke-dashoffset:-170}}
+.circuit .node{fill:#0b1220;stroke:url(#cg);stroke-width:1.6;animation:nodePulse 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.circuit .node:nth-child(2){animation-delay:.4s}.circuit .node:nth-child(3){animation-delay:.8s}
+.circuit .node:nth-child(4){animation-delay:1.2s}.circuit .node:nth-child(5){animation-delay:1.6s}
+.circuit .node:nth-child(6){animation-delay:2s}.circuit .node:nth-child(7){animation-delay:2.4s}
+.circuit .node:nth-child(8){animation-delay:2.8s}.circuit .node:nth-child(9){animation-delay:3.2s}
+@keyframes nodePulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.45)}}
+.circuit .pads rect{fill:url(#cg);opacity:.55}
+.circuit .beat{fill:#fff;opacity:.9;animation:beat 2.6s ease-in-out infinite}
+@keyframes beat{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.6)}}
+.circuit .beat{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){
+ .circuit .flow,.circuit .node,.circuit .beat{animation:none}
+}
+
+/* per-area accent */
+.area{--ac:#34e3bd;position:relative}
+#area-video{--ac:#ff7fa8}#area-web{--ac:#34e3bd}#area-docs{--ac:#7c8cff}
+#area-front{--ac:#ffb347}#area-back{--ac:#4fc3ff}#area-uiux{--ac:#d9a7ff}
+#area-agent{--ac:#79f0a3}#area-agents{--ac:#ffd166}#area-ai{--ac:#f0abfc}
+.area::before{content:"";position:absolute;inset-block:14px;inset-inline-start:0;width:2px;border-radius:2px;
+background:linear-gradient(180deg,var(--ac),transparent 85%);opacity:.55}
+.area-head h2{display:inline-flex;align-items:center;gap:10px;color:#fff}
+.area-head h2::after{content:"";width:22px;height:3px;border-radius:2px;background:var(--ac);box-shadow:0 0 16px var(--ac)}
+.area-head .cnt{color:var(--ac)}
+.area .subhead h3{color:var(--ac);opacity:.95}
+.area .card::before{background:linear-gradient(90deg,transparent,var(--ac),transparent)}
+.area .card:hover{border-color:var(--ac);box-shadow:0 18px 44px -22px var(--ac),0 8px 24px -18px rgba(0,0,0,.9)}
+.area .card .tag.link:hover{border-color:var(--ac)}
+
+/* chips carry the area colour */
+.chip[data-area="video"]{--ac:#ff7fa8}.chip[data-area="web"]{--ac:#34e3bd}.chip[data-area="docs"]{--ac:#7c8cff}
+.chip[data-area="front"]{--ac:#ffb347}.chip[data-area="back"]{--ac:#4fc3ff}.chip[data-area="uiux"]{--ac:#d9a7ff}
+.chip[data-area="agent"]{--ac:#79f0a3}.chip[data-area="agents"]{--ac:#ffd166}.chip[data-area="ai"]{--ac:#f0abfc}
+.chip[data-area]{border-color:rgba(255,255,255,.14)}
+.chip[data-area] .n{color:var(--ac)}
+.chip[data-area]:hover{border-color:var(--ac);color:#fff}
+.chip[data-area].on{background:linear-gradient(100deg,var(--ac),#7c8cff);color:#07131a;border-color:transparent}
+.chip[data-area].on .n{color:#07131a;opacity:.75}
 </style></head><body><div aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:radial-gradient(2px 2px at 12% 18%,rgba(55,230,194,.9),transparent 60%),radial-gradient(2px 2px at 82% 12%,rgba(124,140,255,.85),transparent 60%),radial-gradient(1.6px 1.6px at 46% 8%,rgba(255,143,177,.8),transparent 60%),radial-gradient(1.6px 1.6px at 66% 30%,rgba(55,230,194,.7),transparent 60%),radial-gradient(1.4px 1.4px at 24% 38%,rgba(124,140,255,.7),transparent 60%),radial-gradient(1.4px 1.4px at 92% 34%,rgba(255,179,92,.6),transparent 60%)"></div><div class="wrap">
 <div class="top">
   <a class="back" href="../index.html">→ رجوع لكل الأدوات</a>
@@ -217,6 +267,35 @@ footer{border-top:1px solid var(--line)}
   <span class="repo">heluxjs/helux</span>
   <div class="meta"><span class="tag price free">مجاني</span><span class="tag">مكتبة</span><span class="tag">★ 1.4 ألف</span><span class="tag">MIT</span><span class="tag">TypeScript</span></div>
   <div class="links"><a class="btn primary" href="https://github.com/heluxjs/helux" target="_blank" rel="noopener">الريبو على GitHub ↗</a><a class="btn" href="https://heluxjs.github.io/helux/" target="_blank" rel="noopener">الموقع الرسمي ↗</a><a class="btn ghost" href="../index.html">كل الأدوات</a></div>
+  <div class="heroart sm"><svg class="circuit" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="cg" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#34e3bd"/><stop offset=".5" stop-color="#7c8cff"/><stop offset="1" stop-color="#ff7fa8"/>
+</linearGradient>
+<radialGradient id="cglow" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#7c8cff" stop-opacity=".55"/><stop offset="1" stop-color="#7c8cff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<ellipse cx="600" cy="110" rx="520" ry="120" fill="url(#cglow)"/>
+<path class="trace flow" d="M60 70 H220 V150 H340 V70 H460 V150 H580 V70 H700 V150 H820 V70 H940 V150 H1140"/>
+<path class="trace flow slow" d="M340 70 H340 10" opacity="0"/>
+<path class="trace" d="M580 70 V14 M700 150 V206 M220 150 V206 M940 150 V14"/>
+<path class="trace flow slow" d="M60 150 H140 V70"/>
+<g class="nodes">
+<circle class="node" cx="60" cy="70" r="4.5"/><circle class="node" cx="220" cy="150" r="4.5"/>
+<circle class="node" cx="340" cy="70" r="4.5"/><circle class="node" cx="460" cy="150" r="4.5"/>
+<circle class="node" cx="580" cy="70" r="4.5"/><circle class="node" cx="700" cy="150" r="4.5"/>
+<circle class="node" cx="820" cy="70" r="4.5"/><circle class="node" cx="940" cy="150" r="4.5"/>
+<circle class="node" cx="1140" cy="70" r="4.5"/>
+</g>
+<g class="pads">
+<rect x="576" y="8" width="8" height="8" rx="2"/><rect x="696" y="204" width="8" height="8" rx="2"/>
+<rect x="216" y="204" width="8" height="8" rx="2"/><rect x="936" y="8" width="8" height="8" rx="2"/>
+</g>
+<g class="core"><circle cx="600" cy="110" r="26" fill="none" stroke="url(#cg)" stroke-width="1.2" opacity=".55"/>
+<circle cx="600" cy="110" r="14" fill="none" stroke="url(#cg)" stroke-width="1.6" opacity=".8"/>
+<circle class="beat" cx="600" cy="110" r="3.6"/></g>
+</svg></div>
 </div>
 
 <div class="glance">
