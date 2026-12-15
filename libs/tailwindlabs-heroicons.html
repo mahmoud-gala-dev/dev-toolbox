@@ -14,69 +14,132 @@
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/plex-arabic-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
 :root{--bg:#0b0e14;--card:#141a28;--card2:#182031;--line:#243049;--line2:#2f3d5c;--txt:#e8edf7;
---muted:#96a3bd;--dim:#6d7b96;--acc:#5eead4;--acc2:#38bdf8;--warn:#fbbf24}
+--muted:#96a3bd;--dim:#6d7b96;--acc:#5eead4;--acc2:#38bdf8;--warn:#fbbf24;--ok:#34d399}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
-body{background:radial-gradient(1000px 500px at 85% -10%,#16304a 0,transparent 60%),var(--bg);color:var(--txt);
-font-family:"IBM Plex Sans Arabic","Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(1100px 520px at 88% -12%,#16304a 0,transparent 62%),radial-gradient(800px 460px at 4% -4%,#17293d 0,transparent 58%),var(--bg);
+color:var(--txt);font-family:"IBM Plex Sans Arabic","Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:860px;margin:0 auto;padding:0 16px 70px}
-.top{padding:26px 0 6px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+.top{padding:20px 0 4px}
 .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--acc2);text-decoration:none}
 .back:hover{text-decoration:underline}
-h1{font-size:clamp(22px,4vw,32px);margin:14px 0 6px;line-height:1.3}
-.repo{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:14px;color:#9fd7ff;
-word-break:break-all;display:block;margin:0 0 10px}
-.meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 4px}
-.tag{font-size:11.5px;color:var(--muted);border:1px solid var(--line2);border-radius:7px;padding:2px 9px}
+h1{font-size:clamp(21px,3.4vw,30px);margin:12px 0 4px;line-height:1.35;letter-spacing:-.2px}
+.repo{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:13px;color:#9fd7ff;
+word-break:break-all;display:block;margin:2px 0 0}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.tag{font-size:11.5px;color:var(--muted);border:1px solid var(--line2);border-radius:7px;padding:2px 8px;white-space:nowrap}
 .tag.price{font-weight:600}
 .price.free{color:#86efac;border-color:rgba(134,239,172,.35);background:rgba(134,239,172,.10)}
 .price.freemium{color:#fcd34d;border-color:rgba(252,211,77,.35);background:rgba(252,211,77,.10)}
 .price.paid{color:#fca5a5;border-color:rgba(252,165,165,.35);background:rgba(252,165,165,.10)}
 .price.unknown{color:#c4b5fd;border-color:rgba(196,181,253,.35);background:rgba(196,181,253,.10)}
-.links{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:9px;padding:8px 13px;
-font-size:13px;text-decoration:none;color:var(--txt);background:rgba(255,255,255,.03)}
+.links{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 0}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:9px;padding:7px 12px;
+font-size:12.5px;text-decoration:none;color:var(--txt);background:rgba(255,255,255,.03)}
 .btn:hover{border-color:var(--acc);color:#d7fff7}
-section{margin-top:26px;background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
-border-radius:14px;padding:16px 18px}
-section h2{font-size:17px;margin:0 0 10px;color:#dbe9ff}
-section h2 .n{display:inline-flex;width:22px;height:22px;border-radius:6px;background:rgba(94,234,212,.14);
-color:var(--acc);font-size:12px;align-items:center;justify-content:center;margin-inline-end:8px;vertical-align:middle}
-p{margin:0 0 10px;color:#cfd9ea;font-size:14.5px}
+.btn.primary{border-color:rgba(94,234,212,.55);background:linear-gradient(180deg,rgba(94,234,212,.16),rgba(56,189,248,.08))}
+
+/* summary */
+.summary{margin-top:16px;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px}
+.s-item{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.s-item h4{margin:0 0 4px;font-size:11.5px;letter-spacing:.2px;color:var(--acc);font-weight:600}
+.s-item p{margin:0;font-size:13.5px;color:#cfd9ea}
+.s-item code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#bfe9ff;direction:ltr;display:inline-block;text-align:left;word-break:break-all}
+
+/* prompt */
+.prompt{margin-top:14px;border:1px solid rgba(94,234,212,.34);border-radius:14px;
+background:linear-gradient(180deg,rgba(94,234,212,.08),rgba(56,189,248,.04)),var(--card);padding:13px 15px}
+.prompt .ph{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+.prompt h2{font-size:15px;margin:0;color:#d7fff7}
+.prompt .hint{font-size:12px;color:var(--muted)}
+.prompt pre{margin:8px 0 0;max-height:340px;overflow:auto}
+
+section{margin-top:18px;background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+border-radius:14px;padding:14px 16px}
+section h2{font-size:15.5px;margin:0 0 8px;color:#dbe9ff}
+section h2 .n{display:inline-flex;width:21px;height:21px;border-radius:6px;background:rgba(94,234,212,.14);
+color:var(--acc);font-size:11.5px;align-items:center;justify-content:center;margin-inline-end:7px;vertical-align:middle}
+p{margin:0 0 8px;color:#cfd9ea;font-size:14px}
 p:last-child{margin-bottom:0}
-ul,ol{margin:0 0 8px;padding-inline-start:20px;color:#cfd9ea;font-size:14.5px}
-li{margin:4px 0}
-pre{position:relative;margin:10px 0;background:#0a0f1a;border:1px solid var(--line2);border-radius:10px;
-padding:38px 14px 12px;overflow-x:auto;direction:ltr;text-align:left}
+ul,ol{margin:0;padding-inline-start:19px;color:#cfd9ea;font-size:14px}
+li{margin:3px 0}
+pre{position:relative;margin:8px 0;background:#0a0f1a;border:1px solid var(--line2);border-radius:10px;
+padding:34px 13px 11px;overflow-x:auto;direction:ltr;text-align:left}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#bfe9ff;white-space:pre}
-.copy{position:absolute;top:8px;right:8px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);
+.copy{position:absolute;top:7px;right:7px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);
 color:#bfe9ff;font-family:inherit;font-size:11px;border-radius:6px;padding:3px 8px;cursor:pointer}
 .copy:hover{background:rgba(56,189,248,.25)}
 .copy.done{background:rgba(134,239,172,.2);border-color:rgba(134,239,172,.5);color:#bbf7d0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.02)}
-.box h3{margin:0 0 6px;font-size:13.5px}
+.split{display:grid;grid-template-columns:1fr 1.05fr;gap:14px;align-items:start}
+.split .txt{min-width:0}
+.split pre{margin-top:0}
+.cmds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmd{min-width:0}
+.cmd .lab{font-size:12px;color:var(--muted);margin:0 0 2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:rgba(255,255,255,.02)}
+.box h3{margin:0 0 4px;font-size:13px}
 .box.yes h3{color:#86efac}.box.no h3{color:#fca5a5}
 .box p{font-size:13.5px;margin:0}
-.sibs{display:flex;gap:8px;flex-wrap:wrap}
+.sibs{display:flex;gap:7px;flex-wrap:wrap}
 .sibs a{font-size:12.5px;color:#9fd7ff;border:1px solid var(--line2);border-radius:8px;padding:5px 10px;text-decoration:none}
 .sibs a:hover{border-color:var(--acc);color:#d7fff7}
-footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:12px}
-@media(max-width:620px){.two{grid-template-columns:1fr}}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;color:var(--dim);font-size:12px}
+@media(max-width:860px){
+  .summary{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .cmds{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+}
 </style></head><body><div class="wrap">
 <div class="top">
   <a class="back" href="../index.html">← رجوع لكل الأدوات</a>
   <h1>أيقونات مصممة لتتناسب مع Tailwind.</h1>
   <span class="repo">tailwindlabs/heroicons</span>
   <div class="meta"><span class="tag price free">مجاني</span><span class="tag">مكتبة</span><span class="tag">★ 24 ألف</span><span class="tag">26 مليون تحميل/شهر · npm</span><span class="tag">آخر إصدار من 2 سنين</span><span class="tag">MIT</span><span class="tag">JavaScript</span></div>
-  <div class="links"><a class="btn" href="https://github.com/tailwindlabs/heroicons" target="_blank" rel="noopener">الريبو على GitHub ↗</a><a class="btn" href="https://heroicons.com" target="_blank" rel="noopener">الموقع الرسمي ↗</a><a class="btn" href="../index.html">كل الأدوات</a></div>
+  <div class="links"><a class="btn primary" href="https://github.com/tailwindlabs/heroicons" target="_blank" rel="noopener">الريبو على GitHub ↗</a><a class="btn" href="https://heroicons.com" target="_blank" rel="noopener">الموقع الرسمي ↗</a><a class="btn" href="../index.html">كل الأدوات</a></div>
+</div>
+
+<div class="summary">
+  <div class="s-item"><h4>إيه هو</h4><p>أيقونات مصممة لتتناسب مع Tailwind.</p></div>
+  <div class="s-item"><h4>امتى تستخدمه</h4><p>لمشروع Tailwind محتاج شكل موحد</p></div>
+  <div class="s-item"><h4>أول أمر</h4><p><code>npm i @heroicons/react</code></p></div>
+</div>
+
+<div class="prompt">
+  <div class="ph"><h2>بروميت جاهز</h2><span class="hint">انسخه والصقه في Claude Code أو Cursor أو أي مساعد كود، وهو يثبّت المكتبة ويستخدمها في مشروعك</span></div>
+  <pre><button class="copy" type="button">نسخ البروميت</button><code>أنا بشتغل على مشروع وعايز أضيف tailwindlabs/heroicons.
+
+إيه هو: أيقونات مصممة لتتناسب مع Tailwind
+النوع: مكتبة · لغة الريبو: JavaScript · الرخصة: MIT
+التوثيق الرسمي: https://heroicons.com
+الريبو: https://github.com/tailwindlabs/heroicons
+
+ثبّته بالأوامر دي بالظبط:
+# تثبيت
+npm i @heroicons/react
+
+وبعد التثبيت عايز أعمل كده (أيقونة outline بحجم صغير جوه زرار)، وده شكل الكود من التوثيق:
+import { MagnifyingGlassIcon } from &#39;@heroicons/react/24/outline&#39;;
+
+&lt;MagnifyingGlassIcon className=&quot;w-5 h-5&quot; /&gt;
+
+قواعد:
+- استخدم أسماء الحزم والمسارات الرسمية زي ما هي، ومتخترعش API مش موجود.
+- الغرض منه في مشروعي: لمشروع Tailwind محتاج شكل موحد
+- متستخدمهوش لو: محتاج تشكيلة كبيرة
+- اشرح اللي هتعمله قبل ما تعدّل أي ملف، واستنى موافقتي.
+- شغّل الكود وأصلح أي خطأ لحد ما يشتغل، ومتعملش commit من نفسك.</code></pre>
 </div>
 
 <section><h2><span class="n">1</span>ليه يهمك</h2>
-<p>أيقونات معمولة بنفس منطق Tailwind (أحجام وسماكات محددة)، فبتطلع متناسقة مع الواجهة من غير تعديل.</p>
-<p>أيقونة outline بحجم صغير جوه زرار.</p><pre><button class="copy" type="button">نسخ</button><code>import { MagnifyingGlassIcon } from &#x27;@heroicons/react/24/outline&#x27;;
+<div class="split">
+  <div class="txt"><p>أيقونات معمولة بنفس منطق Tailwind (أحجام وسماكات محددة)، فبتطلع متناسقة مع الواجهة من غير تعديل.</p></div>
+  <div><p style="font-size:12.5px;color:#96a3bd;margin:6px 0 0">أيقونة outline بحجم صغير جوه زرار.</p><pre><button class="copy" type="button">نسخ</button><code>import { MagnifyingGlassIcon } from &#39;@heroicons/react/24/outline&#39;;
 
-&lt;MagnifyingGlassIcon className=&quot;w-5 h-5&quot; /&gt;</code></pre>
+&lt;MagnifyingGlassIcon className=&quot;w-5 h-5&quot; /&gt;</code></pre></div>
+</div>
 </section>
 
 <section><h2><span class="n">2</span>شرح وافي</h2>
@@ -84,7 +147,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
 </section>
 
 <section><h2><span class="n">3</span>طريقة التركيب</h2>
-<p>تثبيت</p><pre><button class="copy" type="button">نسخ</button><code>npm i @heroicons/react</code></pre>
+<div class="cmds"><div class="cmd"><p class="lab">تثبيت</p><pre><button class="copy" type="button">نسخ</button><code>npm i @heroicons/react</code></pre></div></div>
 </section>
 
 <section><h2><span class="n">4</span>خطوات التركيب بالترتيب</h2>
@@ -104,13 +167,15 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
   <p>الفرونت إند / أيقونات ومكوّنات جاهزة — الأرقام من GitHub API وnpm/PyPI، مقروءة يوم 15 ديسمبر 2026. حالة السعر: مفتوح المصدر برخصة MIT — مجاني للاستخدام.</p>
   <p><a href="../index.html" style="color:#38bdf8">كل الأدوات</a></p>
 </footer>
-</div><script>
+</div>
+<script>
 document.addEventListener('click', function(e){
   var b = e.target.closest('.copy'); if(!b) return;
   var pre = b.parentElement.querySelector('code');
   var t = pre ? pre.innerText : '';
+  var orig = b.textContent;
   var done = function(){ b.textContent='اتنسخ'; b.classList.add('done');
-    setTimeout(function(){ b.textContent='نسخ'; b.classList.remove('done'); }, 1600); };
+    setTimeout(function(){ b.textContent=orig; b.classList.remove('done'); }, 1600); };
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(t).then(done, function(){ fallback(t, done); });
   } else { fallback(t, done); }
@@ -119,4 +184,5 @@ function fallback(t, done){
   var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
   ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta);
 }
-</script></body></html>
+</script>
+</body></html>
