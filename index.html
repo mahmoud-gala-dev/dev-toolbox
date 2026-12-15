@@ -1186,6 +1186,11 @@ function ago(s){
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
 
 const state = { q:"", area:"all", kind:"all", sort:"stars" };
+const P = new URLSearchParams(location.search);
+if(P.get("q")) state.q = P.get("q");
+if(P.get("area") && AREA_TITLE[P.get("area")]) state.area = P.get("area");
+if(P.get("kind")) state.kind = P.get("kind");
+if(P.get("sort")) state.sort = P.get("sort");
 
 /* stats */
 document.getElementById("stats").innerHTML =
@@ -1285,6 +1290,12 @@ document.addEventListener("keydown", e=>{
 });
 document.getElementById("up").addEventListener("click", ()=>window.scrollTo({top:0,behavior:"smooth"}));
 window.addEventListener("scroll", ()=>document.getElementById("up").classList.toggle("show", window.scrollY>600), {passive:true});
+
+/* apply state from URL to controls */
+document.getElementById("q").value = state.q;
+if([...ks.options].some(o=>o.value===state.kind)) ks.value = state.kind; else { state.kind="all"; ks.value="all"; }
+document.getElementById("sort").value = state.sort;
+[...chipsEl.children].forEach(c=>c.classList.toggle("on", c.dataset.area===state.area));
 
 render();
 </script>
