@@ -444,7 +444,7 @@ code,pre,kbd,samp,.mono,.num,.stat b,.area-head .cnt,.tile .cnt,.repo,.meta b{
   transform:rotate(-5deg);filter:blur(3px)}
 
 /* depth: a stack of glass tool cards */
-.hb-stack{position:absolute;z-index:-1;left:clamp(8px,3.6vw,58px);bottom:clamp(72px,9vw,128px);
+.hb-stack{position:absolute;z-index:-1;left:clamp(8px,3.6vw,58px);bottom:clamp(158px,17vw,232px);
   width:clamp(150px,17vw,238px);aspect-ratio:1/1;pointer-events:none;
   filter:drop-shadow(0 34px 50px rgba(3,8,18,.65))}
 .hb-stack i{position:absolute;inset:0;border-radius:22px;border:1px solid rgba(255,255,255,.18);
@@ -499,7 +499,7 @@ code,pre,kbd,samp,.mono,.num,.stat b,.area-head .cnt,.tile .cnt,.repo,.meta b{
 }
 
 @media(max-width:1100px){
-  .hb-stack{width:clamp(130px,15vw,180px);bottom:clamp(66px,8vw,96px);opacity:.85}
+  .hb-stack{width:clamp(130px,15vw,180px);bottom:clamp(150px,16vw,190px);opacity:.85}
 }
 @media(max-width:900px){
   .hb-stack{display:none}
@@ -508,11 +508,26 @@ code,pre,kbd,samp,.mono,.num,.stat b,.area-head .cnt,.tile .cnt,.repo,.meta b{
 @media(max-width:680px){
   .top.hero-banner{border-radius:20px;padding:22px 16px 14px;margin:12px 0 8px}
   .hero-banner h1{font-size:clamp(24px,7.2vw,34px);letter-spacing:-.6px}
-  .hero-banner h1 #h1sub{font-size:.46em}
+  .hero-banner h1 #h1sub{font-size:.42em}
   .hero-banner .lede{font-size:14px;line-height:1.85}
   .hb-orb{filter:blur(38px);opacity:.7}
   .hb-sheen{height:52%}
   .hero-banner .stats{border-radius:14px;padding:10px}
+}
+
+/* --- library page header gets the same panel language, without the art --- */
+.top:not(.hero-banner){
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:14px 0 10px;padding:clamp(20px,2.6vw,42px) clamp(18px,2.4vw,40px);
+  border-radius:clamp(16px,2vw,28px);border:1px solid rgba(255,255,255,.08);
+  background:
+    radial-gradient(120% 140% at 92% -30%,rgba(124,140,255,.22),transparent 60%),
+    radial-gradient(90% 120% at 6% 0%,rgba(52,227,189,.14),transparent 58%),
+    linear-gradient(160deg,#0e1729 0%,#0a1120 100%);
+  box-shadow:0 40px 100px -70px rgba(52,227,189,.5),inset 0 1px 0 rgba(255,255,255,.06);
+}
+@media(max-width:680px){
+  .top:not(.hero-banner){border-radius:16px;padding:18px 14px}
 }
 </style></head><body><header class="sitebar"><div class="sbw"><a class="brand" href="../index.html"><span class="mark"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12.5" rx="3"/><path d="M8.6 6.5V5A1.6 1.6 0 0 1 10.2 3.4h3.6A1.6 1.6 0 0 1 15.4 5v1.5"/><path d="M3 11h18"/><circle cx="8" cy="15" r="1.1"/><circle cx="12" cy="15" r="1.1"/></svg></span><span class="bname">مرجع أدوات المطوّر</span></a><nav class="snav"><a href="../index.html#sections">الأقسام</a><a href="../index.html">كل الأدوات</a><a class="cta" href="https://github.com/mahmoud-gala-dev/dev-toolbox" target="_blank" rel="noopener">GitHub ↗</a></nav><a class="sbtn" href="../index.html" aria-label="بحث في الأدوات"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></a></div></header><div aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:radial-gradient(2px 2px at 12% 18%,rgba(55,230,194,.9),transparent 60%),radial-gradient(2px 2px at 82% 12%,rgba(124,140,255,.85),transparent 60%),radial-gradient(1.6px 1.6px at 46% 8%,rgba(255,143,177,.8),transparent 60%),radial-gradient(1.6px 1.6px at 66% 30%,rgba(55,230,194,.7),transparent 60%),radial-gradient(1.4px 1.4px at 24% 38%,rgba(124,140,255,.7),transparent 60%),radial-gradient(1.4px 1.4px at 92% 34%,rgba(255,179,92,.6),transparent 60%)"></div><div class="wrap">
 <div class="top">
