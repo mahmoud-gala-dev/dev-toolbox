@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nushell/nushell — دليل التركيب والاستخدام</title>
+<meta name="description" content="شِل بيشتغل بالبيانات المنظمة (جداول) بدل النصوص.">
+<style>
+
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/plex-arabic-400-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/plex-arabic-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/plex-arabic-500-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/plex-arabic-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/plex-arabic-600-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/plex-arabic-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/plex-arabic-700-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/plex-arabic-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+:root{--bg:#0b0e14;--card:#141a28;--card2:#182031;--line:#243049;--line2:#2f3d5c;--txt:#e8edf7;
+--muted:#96a3bd;--dim:#6d7b96;--acc:#5eead4;--acc2:#38bdf8;--warn:#fbbf24}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:radial-gradient(1000px 500px at 85% -10%,#16304a 0,transparent 60%),var(--bg);color:var(--txt);
+font-family:"IBM Plex Sans Arabic","Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 70px}
+.top{padding:26px 0 6px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--acc2);text-decoration:none}
+.back:hover{text-decoration:underline}
+h1{font-size:clamp(22px,4vw,32px);margin:14px 0 6px;line-height:1.3}
+.repo{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:14px;color:#9fd7ff;
+word-break:break-all;display:block;margin:0 0 10px}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 4px}
+.tag{font-size:11.5px;color:var(--muted);border:1px solid var(--line2);border-radius:7px;padding:2px 9px}
+.tag.price{font-weight:600}
+.price.free{color:#86efac;border-color:rgba(134,239,172,.35);background:rgba(134,239,172,.10)}
+.price.freemium{color:#fcd34d;border-color:rgba(252,211,77,.35);background:rgba(252,211,77,.10)}
+.price.paid{color:#fca5a5;border-color:rgba(252,165,165,.35);background:rgba(252,165,165,.10)}
+.price.unknown{color:#c4b5fd;border-color:rgba(196,181,253,.35);background:rgba(196,181,253,.10)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:9px;padding:8px 13px;
+font-size:13px;text-decoration:none;color:var(--txt);background:rgba(255,255,255,.03)}
+.btn:hover{border-color:var(--acc);color:#d7fff7}
+section{margin-top:26px;background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+border-radius:14px;padding:16px 18px}
+section h2{font-size:17px;margin:0 0 10px;color:#dbe9ff}
+section h2 .n{display:inline-flex;width:22px;height:22px;border-radius:6px;background:rgba(94,234,212,.14);
+color:var(--acc);font-size:12px;align-items:center;justify-content:center;margin-inline-end:8px;vertical-align:middle}
+p{margin:0 0 10px;color:#cfd9ea;font-size:14.5px}
+p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 8px;padding-inline-start:20px;color:#cfd9ea;font-size:14.5px}
+li{margin:4px 0}
+pre{position:relative;margin:10px 0;background:#0a0f1a;border:1px solid var(--line2);border-radius:10px;
+padding:38px 14px 12px;overflow-x:auto;direction:ltr;text-align:left}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#bfe9ff;white-space:pre}
+.copy{position:absolute;top:8px;right:8px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35);
+color:#bfe9ff;font-family:inherit;font-size:11px;border-radius:6px;padding:3px 8px;cursor:pointer}
+.copy:hover{background:rgba(56,189,248,.25)}
+.copy.done{background:rgba(134,239,172,.2);border-color:rgba(134,239,172,.5);color:#bbf7d0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.02)}
+.box h3{margin:0 0 6px;font-size:13.5px}
+.box.yes h3{color:#86efac}.box.no h3{color:#fca5a5}
+.box p{font-size:13.5px;margin:0}
+.sibs{display:flex;gap:8px;flex-wrap:wrap}
+.sibs a{font-size:12.5px;color:#9fd7ff;border:1px solid var(--line2);border-radius:8px;padding:5px 10px;text-decoration:none}
+.sibs a:hover{border-color:var(--acc);color:#d7fff7}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:12px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="top">
+  <a class="back" href="../index.html">← رجوع لكل الأدوات</a>
+  <h1>شِل بيشتغل بالبيانات المنظمة (جداول) بدل النصوص.</h1>
+  <span class="repo">nushell/nushell</span>
+  <div class="meta"><span class="tag price free">مجاني</span><span class="tag">برنامج</span><span class="tag">★ 41 ألف</span><span class="tag">آخر إصدار من 1 شهر</span><span class="tag">MIT</span><span class="tag">Rust</span></div>
+  <div class="links"><a class="btn" href="https://github.com/nushell/nushell" target="_blank" rel="noopener">الريبو على GitHub ↗</a><a class="btn" href="https://nushell.sh" target="_blank" rel="noopener">الموقع الرسمي ↗</a><a class="btn" href="../index.html">كل الأدوات</a></div>
+</div>
+
+<section><h2><span class="n">1</span>ليه يهمك</h2>
+<p>كل أمر في Nushell بيرجّع جدول، فتقدر تفلتر وتجمّع بنفس الصيغة سواء البيانات من ملف أو من أمر تاني.</p><p>المثال ده تحليل ملف CSV:</p>
+<p>جدول وأوامر</p><pre><button class="copy" type="button">نسخ</button><code>
+ls | where size &gt; 10mb | sort-by size --reverse
+open sales.csv | where total &gt; 1000 | group-by country | sort-by total
+ps | where cpu &gt; 50 | select pid name cpu</code></pre>
+</section>
+
+<section><h2><span class="n">2</span>شرح وافي</h2>
+<p>الأنواع موجودة في الشِل نفسه: رقم، تاريخ، مسار، جدول. عشان كده المقارنة والترتيب بيشتغلوا صح من غير تحويلات نصية.</p><p>بيقرأ JSON وCSV وTOML وYAML مباشرة، وفيه أوامر للتعامل مع Git والملفات والعمليات.</p><p>مختلف عن bash في المنطق، فمحتاج تتعلمه شوية، بس سكربتاته أقرب للقراءة.</p>
+</section>
+
+<section><h2><span class="n">3</span>طريقة التركيب</h2>
+<p>تثبيت</p><pre><button class="copy" type="button">نسخ</button><code>brew install nushell</code></pre><p>ويندوز</p><pre><button class="copy" type="button">نسخ</button><code>winget install Nushell.Nushell</code></pre><p>تشغيل</p><pre><button class="copy" type="button">نسخ</button><code>nu</code></pre>
+</section>
+
+<section><h2><span class="n">4</span>خطوات التركيب بالترتيب</h2>
+<ol><li>ثبّت nushell.</li><li>شغّل nu وجرّب ls وopen على ملف.</li><li>استخدم where وsort-by وgroup-by للتحليل.</li><li>اكتب سكربتاتك بامتداد .nu.</li></ol>
+</section>
+
+<section><h2><span class="n">5</span>مين يستخدمها ومين يبعد عنها</h2>
+<div class="two">
+  <div class="box yes"><h3>استخدمها لو</h3><p>لو بتتعامل مع بيانات منظمة من التيرمنال كتير.</p></div>
+  <div class="box no"><h3>ابعد عنها لو</h3><p>لو سكربتات bash عندك كبيرة ومستقرة.</p></div>
+</div>
+</section>
+
+<section><h2>أدوات تانية في نفس التخصص</h2><div class="sibs"><a href="junegunn-fzf.html">junegunn/fzf</a><a href="jesseduffield-lazygit.html">jesseduffield/lazygit</a><a href="burntsushi-ripgrep.html">BurntSushi/ripgrep</a><a href="tldr-pages-tldr.html">tldr-pages/tldr</a><a href="sharkdp-bat.html">sharkdp/bat</a><a href="cli-cli.html">cli/cli</a></div></section>
+
+<footer>
+  <p>تطوير الويب / أدوات سطر أوامر — الأرقام من GitHub API وnpm/PyPI، مقروءة يوم 15 ديسمبر 2026. حالة السعر: مفتوح المصدر برخصة MIT، مجاني بالكامل.</p>
+  <p><a href="../index.html" style="color:#38bdf8">كل الأدوات</a></p>
+</footer>
+</div><script>
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.copy'); if(!b) return;
+  var pre = b.parentElement.querySelector('code');
+  var t = pre ? pre.innerText : '';
+  var done = function(){ b.textContent='اتنسخ'; b.classList.add('done');
+    setTimeout(function(){ b.textContent='نسخ'; b.classList.remove('done'); }, 1600); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done, function(){ fallback(t, done); });
+  } else { fallback(t, done); }
+});
+function fallback(t, done){
+  var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta);
+}
+</script></body></html>
