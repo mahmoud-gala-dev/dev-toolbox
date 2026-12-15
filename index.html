@@ -140,6 +140,7 @@
     <p>الأرقام (النجوم وآخر نشاط) مقروءة من GitHub API يوم 15 ديسمبر 2026، ومحدّثة لحظة بناء الصفحة.</p>
     <p>الشرط: ريبو موجود، غير مؤرشف، وله نشاط خلال آخر سنة. اللي مابقاش بيتحدّث اتشال من القائمة.</p>
     <p>الترتيب داخل كل منطقة حسب النجوم، وكل كارت بيفتح صفحة الريبو على GitHub.</p>
+    <p>الصفحة والبيانات على <a href="https://github.com/mahmoud-gala-dev/dev-toolbox" target="_blank" rel="noopener" style="color:#38bdf8">mahmoud-gala-dev/dev-toolbox</a> — ملف HTML واحد، مفيش اعتماد خارجي.</p>
   </footer>
 </div>
 <button class="up" id="up" aria-label="أعلى الصفحة">↑</button>
@@ -1174,15 +1175,17 @@ const REF = new Date(DATA.checked + "T23:59:00");
 
 function fmtStars(n){ return n>=1000 ? (n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+"k" : String(n); }
 function fmtDate(s){ const d=new Date(s+"T12:00:00"); return d.getDate()+" "+MONTHS[d.getMonth()]; }
+function plur(n, one, few, many){ return n===1 ? one : (n>=2 && n<=10 ? few : many); }
 function ago(s){
   const d = new Date(s+"T12:00:00");
   const days = Math.round((REF - d)/86400000);
   if(days<=0) return {t:"النهاردة", fresh:true};
   if(days===1) return {t:"امبارح", fresh:true};
-  if(days<30) return {t:"من "+days+" يوم", fresh:days<8};
+  if(days<30) return {t:"من "+days+" "+plur(days,"يوم","أيام","يوم"), fresh:days<8};
   const m = Math.round(days/30);
-  if(m<12) return {t:"من "+m+" شهر", fresh:false};
-  return {t:"من "+Math.round(m/12)+" سنة", fresh:false};
+  if(m<12) return {t:"من "+m+" "+plur(m,"شهر","شهور","شهر"), fresh:false};
+  const y = Math.round(m/12);
+  return {t:"من "+y+" "+plur(y,"سنة","سنين","سنة"), fresh:false};
 }
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
 
