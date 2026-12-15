@@ -5070,7 +5070,7 @@ function ago(s){
   if(days<30) return {t:"من "+days+" "+plur(days,"يوم","أيام","يوم"), fresh:days<8};
   const m = Math.round(days/30);
   if(m<12) return {t:"من "+m+" "+plur(m,"شهر","شهور","شهر"), fresh:false};
-  const y = Math.round(m/12);
+  const y = Math.floor(m/12);
   return {t:"من "+y+" "+plur(y,"سنة","سنين","سنة"), fresh:false};
 }
 function fmtNum(n){
