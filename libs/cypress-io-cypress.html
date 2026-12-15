@@ -64,26 +64,25 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
 </div>
 
 <section><h2><span class="n">1</span>ليه يهمك</h2>
-<p>اختبار من طرف لطرف بواجهة مرئية: بتشوف المتصفح بيعمل الخطوات خطوة بخطوة، فتعرف بالظبط فين اتكسر.</p>
-<p>اختبار يفتح الصفحة ويعمل تسجيل دخول.</p><pre><button class="copy" type="button">نسخ</button><code>it(&#x27;يسجل دخول&#x27;, () =&gt; {
-  cy.visit(&#x27;/login&#x27;);
-  cy.get(&#x27;#email&#x27;).type(&#x27;a@b.com&#x27;);
-  cy.get(&#x27;#password&#x27;).type(&#x27;secret&#x27;);
-  cy.contains(&#x27;دخول&#x27;).click();
-  cy.url().should(&#x27;include&#x27;, &#x27;/dashboard&#x27;);
+<p>Cypress بيديك نافذة تشوف فيها الاختبار بيعمل إيه خطوة بخطوة، فتشخيص الفشل أسرع بكتير من قراءة لوج.</p>
+<p>اختبار يزور صفحة ويتأكد من نص.</p><pre><button class="copy" type="button">نسخ</button><code>describe(&#x27;home&#x27;, () =&gt; {
+  it(&#x27;shows heading&#x27;, () =&gt; {
+    cy.visit(&#x27;https://example.com&#x27;);
+    cy.contains(&#x27;Example Domain&#x27;);
+  });
 });</code></pre>
 </section>
 
 <section><h2><span class="n">2</span>شرح وافي</h2>
-<p>Cypress بيشتغل جوه المتصفح نفسه، فبيتحكم في الصفحة ويستنى العناصر تظهر تلقائيًا. وبيعمل فيديو ولقطات عند الفشل.</p><p>مناسب لاختبار المسارات الحرجة. في CI على نطاق واسع، Playwright أخف وأسرع في التوازي.</p>
+<p>Cypress بيشتغل جوه المتصفح، فبيوصل للشبكة والـDOM بسهولة، وفيه time travel للخطوات.</p><p>مناسب لاختبار end-to-end والتصحيح المرئي. لو محتاج اختبار على متصفحات كتير بالتوازي، Playwright أنسب.</p>
 </section>
 
 <section><h2><span class="n">3</span>طريقة التركيب</h2>
-<p>تثبيت</p><pre><button class="copy" type="button">نسخ</button><code>npm i -D cypress</code></pre><p>أول تشغيل</p><pre><button class="copy" type="button">نسخ</button><code>npx cypress open</code></pre>
+<p>تثبيت</p><pre><button class="copy" type="button">نسخ</button><code>npm i -D cypress</code></pre><p>فتح الواجهة</p><pre><button class="copy" type="button">نسخ</button><code>npx cypress open</code></pre>
 </section>
 
 <section><h2><span class="n">4</span>خطوات التركيب بالترتيب</h2>
-<ol><li>ثبّت الحزمة.</li><li>شغّل npx cypress open واختار E2E.</li><li>اكتب أول اختبار في cypress/e2e.</li><li>شغّل في CI بـnpx cypress run.</li></ol>
+<ol><li>ثبّت Cypress.</li><li>شغّل npx cypress open أول مرة.</li><li>اكتب اختبار في cypress/e2e.</li><li>شغّل في CI بـnpx cypress run.</li></ol>
 </section>
 
 <section><h2><span class="n">5</span>مين يستخدمها ومين يبعد عنها</h2>

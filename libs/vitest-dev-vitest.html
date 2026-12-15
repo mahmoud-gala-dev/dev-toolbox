@@ -64,23 +64,22 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
 </div>
 
 <section><h2><span class="n">1</span>ليه يهمك</h2>
-<p>Vitest بيشتغل على نفس إعداد Vite، فمش محتاج إعداد موازي، وبيشتغل أسرع من Jest في مشاريع ESM وTypeScript.</p>
-<p>اختبار دالة بسيطة من غير أي إعداد إضافي.</p><pre><button class="copy" type="button">نسخ</button><code>import { describe, it, expect } from &#x27;vitest&#x27;;
-import { sum } from &#x27;./sum&#x27;;
+<p>Vitest بيستخدم نفس إعداد Vite، فاختبار الوحدة بيشتغل من غير إعداد منفصل وبيبقى سريع مع HMR.</p>
+<p>اختبار دالة بسيطة.</p><pre><button class="copy" type="button">نسخ</button><code>import { expect, test } from &#x27;vitest&#x27;;
 
-it(&#x27;بيجمع&#x27;, () =&gt; { expect(sum(2, 3)).toBe(5); });</code></pre>
+test(&#x27;add&#x27;, () =&gt; { expect(1 + 1).toBe(2); });</code></pre>
 </section>
 
 <section><h2><span class="n">2</span>شرح وافي</h2>
-<p>Vitest بيستخدم Vite في التحويل، فبياخد نفس الـaliases والإضافات. API متوافق مع Jest تقريبًا.</p><p>مناسب لأي مشروع Vite أو TypeScript. للمشاريع القديمة على Jest، النقل مش مستعجل.</p>
+<p>Vitest متوافق مع واجهة Jest (describe/test/expect)، فالنقل سهل. بيدعم TypeScript وESM من غير تحويل إضافي.</p><p>فيه coverage وmocking وsnapshot.</p><p>مناسب لمشاريع Vite وReact/Vue الحديثة. لو مشروعك على Jest وإعداداته معقدة، مش لازم تنقل.</p>
 </section>
 
 <section><h2><span class="n">3</span>طريقة التركيب</h2>
-<p>تثبيت</p><pre><button class="copy" type="button">نسخ</button><code>npm i -D vitest</code></pre><p>تشغيل الاختبارات</p><pre><button class="copy" type="button">نسخ</button><code>npx vitest</code></pre>
+<p>تثبيت</p><pre><button class="copy" type="button">نسخ</button><code>npm i -D vitest</code></pre><p>تشغيل</p><pre><button class="copy" type="button">نسخ</button><code>npx vitest</code></pre><p>مرة واحدة</p><pre><button class="copy" type="button">نسخ</button><code>npx vitest run</code></pre>
 </section>
 
 <section><h2><span class="n">4</span>خطوات التركيب بالترتيب</h2>
-<ol><li>ثبّت الحزمة.</li><li>ضيف سكربت "test": "vitest" في package.json.</li><li>اكتب اختبار باسم *.test.ts.</li><li>شغّل npx vitest --ui لو عايز واجهة.</li></ol>
+<ol><li>ثبّت الحزمة.</li><li>اكتب ملف .test.ts.</li><li>شغّل npx vitest في وضع المراقبة.</li><li>ضيف سكربت test في package.json.</li></ol>
 </section>
 
 <section><h2><span class="n">5</span>مين يستخدمها ومين يبعد عنها</h2>

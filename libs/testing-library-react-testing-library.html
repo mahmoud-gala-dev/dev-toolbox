@@ -64,25 +64,24 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
 </div>
 
 <section><h2><span class="n">1</span>ليه يهمك</h2>
-<p>اختبار المكوّنات بطريقة المستخدم (يدوس على زرار مكتوب عليه &quot;احفظ&quot;) بيمسك أعطال حقيقية، عكس اختبار أسماء كلاسات داخلية بيتكسر مع أي تعديل تصميم.</p>
-<p>اختبار بيضغط زرار ويتأكد إن الرقم زاد.</p><pre><button class="copy" type="button">نسخ</button><code>import { render, screen } from &#x27;@testing-library/react&#x27;;
-import userEvent from &#x27;@testing-library/user-event&#x27;;
+<p>اختبار المكوّن بالتفاصيل الداخلية بيكسر مع أي إعادة تنسيق. Testing Library بيختبره زي المستخدم: بيدور على نص أو زر ويضغط.</p>
+<p>اختبار زرار بيغيّر النص.</p><pre><button class="copy" type="button">نسخ</button><code>import { render, screen, fireEvent } from &#x27;@testing-library/react&#x27;;
 
 render(&lt;Counter /&gt;);
-await userEvent.click(screen.getByRole(&#x27;button&#x27;, { name: /احفظ/ }));
+fireEvent.click(screen.getByText(&#x27;+&#x27;));
 expect(screen.getByText(&#x27;1&#x27;)).toBeInTheDocument();</code></pre>
 </section>
 
 <section><h2><span class="n">2</span>شرح وافي</h2>
-<p>المكتبة بتديك أدوات تبحث بالدور أو النص الظاهر (getByRole, getByText) بدل الاعتماد على تفاصيل التنفيذ.</p><p>مناسبة لأي مشروع React. ابدأ بالحاجات الحرجة: تسجيل الدخول، الدفع، إرسال فورم.</p>
+<p>المكتبة بتشجّع الاختبار من منظور المستخدم: getByRole وgetByText بدل class أو state داخلي.</p><p>مناسبة لمكوّنات React. بتشتغل مع Jest أو Vitest.</p>
 </section>
 
 <section><h2><span class="n">3</span>طريقة التركيب</h2>
-<p>تثبيت</p><pre><button class="copy" type="button">نسخ</button><code>npm i -D @testing-library/react @testing-library/user-event @testing-library/jest-dom</code></pre>
+<p>تثبيت</p><pre><button class="copy" type="button">نسخ</button><code>npm i -D @testing-library/react @testing-library/jest-dom</code></pre>
 </section>
 
 <section><h2><span class="n">4</span>خطوات التركيب بالترتيب</h2>
-<ol><li>ثبّت الحزم.</li><li>أضف إعداد jest-dom في ملف الإعداد.</li><li>اكتب أول اختبار: render ثم تفاعل ثم توقع.</li><li>شغّل vitest أو jest وشوف النتيجة.</li></ol>
+<ol><li>ثبّت الحزم.</li><li>اضبط setupTests لو محتاج.</li><li>اكتب اختبار بيدور على عناصر بالدور أو النص.</li><li>شغّل الاختبارات.</li></ol>
 </section>
 
 <section><h2><span class="n">5</span>مين يستخدمها ومين يبعد عنها</h2>

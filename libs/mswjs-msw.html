@@ -64,25 +64,24 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:v
 </div>
 
 <section><h2><span class="n">1</span>ليه يهمك</h2>
-<p>الاختبار بيفشل لو السيرفر مش شغال أو البيانات اتغيرت. MSW بيحاكي الـAPI على مستوى الشبكة، فالاختبار بيشتغل بنفس كود الإنتاج.</p>
-<p>محاكاة رد API في الاختبار من غير سيرفر.</p><pre><button class="copy" type="button">نسخ</button><code>import { http, HttpResponse } from &#x27;msw&#x27;;
-import { setupServer } from &#x27;msw/node&#x27;;
+<p>اختبار بيرجع لسيرفر حقيقي بيبقى بطيء وغير ثابت. MSW بيعترض الطلبات ويرجّع ردود وهمية — في الاختبار وفي التطوير.</p>
+<p>تعريف رد وهمي لـendpoint.</p><pre><button class="copy" type="button">نسخ</button><code>import { http, HttpResponse } from &#x27;msw&#x27;;
 
-const server = setupServer(
-  http.get(&#x27;/api/user&#x27;, () =&gt; HttpResponse.json({ name: &#x27;محمود&#x27; }))
-);</code></pre>
+export const handlers = [
+  http.get(&#x27;/api/user&#x27;, () =&gt; HttpResponse.json({ name: &#x27;Ali&#x27; })),
+];</code></pre>
 </section>
 
 <section><h2><span class="n">2</span>شرح وافي</h2>
-<p>MSW بيعترض الطلبات في الاختبار أو في المتصفح (Service Worker) وبيرد حسب ما تحدد. الكود بتاعك مش عارف إن الرد وهمي.</p><p>مناسب للاختبارات المستقرة وللتطوير من غير باك إند جاهز.</p>
+<p>MSW بيعترض على مستوى الشبكة (Service Worker في المتصفح، أو interceptors في Node)، فالكود بيفضل زي ما هو.</p><p>مناسب للاختبار والتطوير بدون باك إند جاهز.</p>
 </section>
 
 <section><h2><span class="n">3</span>طريقة التركيب</h2>
-<p>تثبيت</p><pre><button class="copy" type="button">نسخ</button><code>npm i -D msw</code></pre><p>للمتصفح: توليد الـworker</p><pre><button class="copy" type="button">نسخ</button><code>npx msw init public/</code></pre>
+<p>تثبيت</p><pre><button class="copy" type="button">نسخ</button><code>npm i -D msw</code></pre><p>تهيئة للمتصفح</p><pre><button class="copy" type="button">نسخ</button><code>npx msw init public/ --save</code></pre>
 </section>
 
 <section><h2><span class="n">4</span>خطوات التركيب بالترتيب</h2>
-<ol><li>ثبّت الحزمة.</li><li>عرّف الـhandlers للطلبات.</li><li>اعمل server في الاختبارات (setupServer).</li><li>شغّله قبل الاختبارات واقفله بعدها.</li></ol>
+<ol><li>ثبّت msw.</li><li>شغّل أمر التهيئة.</li><li>اكتب handlers.</li><li>شغّل server في الاختبار أو worker في التطوير.</li></ol>
 </section>
 
 <section><h2><span class="n">5</span>مين يستخدمها ومين يبعد عنها</h2>
