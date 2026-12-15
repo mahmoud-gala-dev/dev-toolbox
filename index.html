@@ -97,6 +97,8 @@
   .up.show{display:flex}
   @media (max-width:560px){
     .grid{grid-template-columns:1fr}
+    .stat.areastat{display:none}
+    .chips{margin-top:10px}
     header.top{padding-top:30px}
     .stats .stat{font-size:12px;padding:6px 10px}
   }
@@ -107,7 +109,7 @@
   <header class="top">
     <span class="eyebrow">مراجَع على GitHub API</span>
     <h1>صندوق أدوات المطوّر<br><span>ريبوهات وأدوات وسكيلز تفتح وتشتغل</span></h1>
-    <p class="lede">٧٥ ريبو مختار في ست مناطق: صناعة الفيديو، تطوير الويب، التوثيق وشرح المواقع، الفرونت إند، الباك إند، وUI/UX. كل واحد موجود فعلًا وبيتحدّث، ومعه سطر بيقول ليه يهمك.</p>
+    <p class="lede">75 ريبو مختار في ست مناطق: صناعة الفيديو، تطوير الويب، التوثيق وشرح المواقع، الفرونت إند، الباك إند، وتصميم الواجهات. كل واحد موجود فعلًا وله نشاط حديث، ومعه سطر بيقول ليه يهمك.</p>
     <div class="stats" id="stats"></div>
   </header>
 
@@ -134,7 +136,7 @@
   <div id="content"></div>
 
   <footer>
-    <p>الأرقام (النجوم وآخر نشاط) مقروءة من GitHub API يوم ١٥ ديسمبر ٢٠٢٦، ومحدّثة لحظة بناء الصفحة.</p>
+    <p>الأرقام (النجوم وآخر نشاط) مقروءة من GitHub API يوم 15 ديسمبر 2026، ومحدّثة لحظة بناء الصفحة.</p>
     <p>الشرط: ريبو موجود، غير مؤرشف، وله نشاط خلال آخر سنة. اللي مابقاش بيتحدّث اتشال من القائمة.</p>
     <p>الترتيب داخل كل منطقة حسب النجوم، وكل كارت بيفتح صفحة الريبو على GitHub.</p>
   </footer>
@@ -1188,8 +1190,8 @@ const state = { q:"", area:"all", kind:"all", sort:"stars" };
 /* stats */
 document.getElementById("stats").innerHTML =
   `<div class="stat">إجمالي<b>${DATA.items.length}</b></div>` +
-  AREA_ORDER.map(a=>`<div class="stat">${esc(AREA_TITLE[a])}<b>${DATA.counts[a]}</b></div>`).join("") +
-  `<div class="stat">آخر تحقق<b>١٥ ديسمبر ٢٠٢٦</b></div>`;
+  AREA_ORDER.map(a=>`<div class="stat areastat">${esc(AREA_TITLE[a])}<b>${DATA.counts[a]}</b></div>`).join("") +
+  `<div class="stat">آخر تحقق<b>15 ديسمبر 2026</b></div>`;
 
 /* kind select */
 const kinds = [...new Set(DATA.items.map(i=>i.kind))];
