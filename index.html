@@ -688,6 +688,50 @@ code,pre,kbd,samp,.mono,.num,.stat b,.area-head .cnt,.tile .cnt,.repo,.meta b{
 
 .nw{white-space:nowrap}
 
+/* ================= v8 — the general prompt builder ================= */
+.pgen{
+  position:relative;margin:16px 0 8px;padding:clamp(16px,2vw,26px);
+  border-radius:18px;border:1px solid rgba(255,255,255,.09);
+  background:
+    radial-gradient(120% 140% at 96% -30%,rgba(124,140,255,.16),transparent 60%),
+    radial-gradient(90% 130% at 2% 0%,rgba(52,227,189,.10),transparent 58%),
+    linear-gradient(160deg,#101a2c,#0b1421);
+  box-shadow:0 30px 80px -60px rgba(52,227,189,.6),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.pgen .hd{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.pgen .hd b{font-size:16.5px}
+.pgen .hd span{color:var(--muted);font-size:13px;line-height:1.85;max-width:78ch}
+.pgen .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:14px}
+.pgen label{display:grid;gap:6px;font-size:12px;color:var(--muted)}
+.pgen select{
+  appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.05);color:var(--txt);
+  border:1px solid var(--line2);border-radius:11px;padding:9px 34px 9px 12px;
+  font-family:inherit;font-size:13.5px;min-width:180px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:14px 50%,19px 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+.pgen select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pgen .btn{white-space:nowrap}
+.pgen .hint{color:var(--dim);font-size:12.5px;line-height:1.8;margin:11px 0 0}
+.pgen .hint.ok{color:var(--acc)}
+.pgen .hint.err{color:#ff9db1}
+.pgen .hint b{color:var(--txt);font-weight:700}
+.pgen pre{
+  margin:12px 0 0;max-height:360px;overflow:auto;border-radius:14px;
+  border:1px solid var(--line);background:rgba(6,11,20,.72);padding:14px 16px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.85;white-space:pre-wrap;
+  word-break:break-word;direction:rtl;unicode-bidi:plaintext;text-align:start;color:#d7e2f2;
+}
+.pgen pre[hidden]{display:none}
+@media(max-width:680px){
+  .pgen{border-radius:14px;padding:15px 13px}
+  .pgen .ctl{gap:8px}
+  .pgen label{flex:1 1 46%}
+  .pgen select{min-width:0;width:100%}
+  .pgen .ctl .btn{flex:1 1 46%}
+  .pgen pre{max-height:300px;font-size:11.5px}
+}
+
 </style>
 </head>
 <body>
@@ -699,11 +743,7 @@ code,pre,kbd,samp,.mono,.num,.stat b,.area-head .cnt,.tile .cnt,.repo,.meta b{
     <span class="eyebrow">مرجع — GitHub · npm · PyPI</span>
     <h1>مرجع أدوات المطوّر<br><span id="h1sub">كل أدوات الشغل في مكان واحد</span></h1>
     <p class="lede">كل مجال مقسّم لتخصصات فرعية، وكل أداة متأكد إنها موجودة وغير مؤرشفة، ومعاها استخدامها الشهري الحقيقي وآخر إصدار ورخصتها، وسطرين: امتى تستخدمها وامتى تسيبها. الفلترة بالمجال والتخصص، والبحث بيشتغل على كل حاجة.</p>
-    <div class="links">
-      <a class="btn primary" href="https://mahmoud-gala-dev.github.io/dev-toolbox/">رابط الصفحة</a>
-      <a class="btn" href="https://github.com/mahmoud-gala-dev/dev-toolbox" target="_blank" rel="noopener">المستودع على GitHub</a>
-    </div>
-
+    
     <div class="stats" id="stats"><div class="stat sk skstat" aria-hidden="true"></div><div class="stat sk skstat" aria-hidden="true"></div><div class="stat sk skstat" aria-hidden="true"></div><div class="stat sk skstat" aria-hidden="true"></div><div class="stat sk skstat" aria-hidden="true"></div></div>
     <div class="legend" style="margin-top:12px">حالة السعر: <span><span class="tag price free">مجاني</span> مفتوح المصدر وتستخدمه ببلاش</span><span><span class="tag price freemium">مجاني + مدفوع</span> خطة مجانية بحدود وفوقها مدفوع</span><span><span class="tag price paid">مدفوع</span> محتاج اشتراك</span><span><span class="tag price unknown">مش متأكد</span> ماقدرتش أتحقق</span></div>
   </header>
@@ -732,6 +772,34 @@ code,pre,kbd,samp,.mono,.num,.stat b,.area-head .cnt,.tile .cnt,.repo,.meta b{
       <button id="clear" type="button">صفّر الفلاتر</button>
     </div>
   </div>
+
+
+  <section class="pgen" id="pgen">
+    <div class="hd">
+      <b>بروميت عام</b>
+      <span>اختار النطاق: عام لكل الأدوات، أو مجال، أو قسم جوه مجال. الصفحة بتجمع أسماء الأدوات اللي في النطاق ده في بروميت واحد، والمساعد اللي هتلصقه فيه بيراجعها ويثبّت اللي يناسب مشروعك.</span>
+    </div>
+    <div class="ctl">
+      <label>النطاق
+        <select id="pgscope">
+          <option value="all">عام — كل الأدوات</option>
+          <option value="area">مجال</option>
+          <option value="sub">قسم</option>
+        </select>
+      </label>
+      <label id="pgareawrap">المجال
+        <select id="pgarea"></select>
+      </label>
+      <label id="pgsubwrap" hidden>القسم
+        <select id="pgsub"></select>
+      </label>
+      <button class="btn primary" id="pgmake" type="button">اعمل البروميت</button>
+      <button class="btn ghost" id="pgtoggle" type="button" hidden aria-expanded="false" aria-controls="pgbody">اعرض البروميت</button>
+      <button class="btn" id="pgcopy" type="button" hidden>انسخ البروميت</button>
+    </div>
+    <p class="hint" id="pghint">الأسماء مش بتتحمّل غير لما تضغط «اعمل البروميت»، فالصفحة تفضل خفيفة.</p>
+    <pre id="pgbody" hidden><code></code></pre>
+  </section>
 
   <div id="content"><div class="skgrid" aria-hidden="true"><div class="sk skcard"><div class="skline" style="width:55%"></div><div class="skline" style="width:85%"></div><div class="skline" style="width:70%"></div><div class="skline" style="width:40%;margin-top:22px"></div></div><div class="sk skcard"><div class="skline" style="width:55%"></div><div class="skline" style="width:85%"></div><div class="skline" style="width:70%"></div><div class="skline" style="width:40%;margin-top:22px"></div></div><div class="sk skcard"><div class="skline" style="width:55%"></div><div class="skline" style="width:85%"></div><div class="skline" style="width:70%"></div><div class="skline" style="width:40%;margin-top:22px"></div></div><div class="sk skcard"><div class="skline" style="width:55%"></div><div class="skline" style="width:85%"></div><div class="skline" style="width:70%"></div><div class="skline" style="width:40%;margin-top:22px"></div></div><div class="sk skcard"><div class="skline" style="width:55%"></div><div class="skline" style="width:85%"></div><div class="skline" style="width:70%"></div><div class="skline" style="width:40%;margin-top:22px"></div></div><div class="sk skcard"><div class="skline" style="width:55%"></div><div class="skline" style="width:85%"></div><div class="skline" style="width:70%"></div><div class="skline" style="width:40%;margin-top:22px"></div></div></div></div>
 
@@ -1098,6 +1166,209 @@ document.getElementById("q").value = state.q;
 document.getElementById("sort").value = state.sort;
 [...document.getElementById("viewtoggle").children].forEach(c=>c.classList.toggle("on", c.dataset.view===state.view));
 render();
+</script>
+<script>
+(function(){
+  var pg = document.getElementById('pgen');
+  if(!pg || typeof DATA === 'undefined') return;
+  var scope = document.getElementById('pgscope');
+  var areaSel = document.getElementById('pgarea');
+  var subSel = document.getElementById('pgsub');
+  var aw = document.getElementById('pgareawrap');
+  var sw = document.getElementById('pgsubwrap');
+  var make = document.getElementById('pgmake');
+  var toggle = document.getElementById('pgtoggle');
+  var copy = document.getElementById('pgcopy');
+  var body = document.getElementById('pgbody');
+  var code = body.querySelector('code');
+  var hint = document.getElementById('pghint');
+  var cat = null, busy = false;
+
+  var AREA = {}, SUBS = {}, SUBN = {};
+  DATA.areas.forEach(function(a){
+    AREA[a.id] = a.title;
+    SUBS[a.id] = a.subs;
+    a.subs.forEach(function(s){ SUBN[a.id + '/' + s.id] = s.title; });
+  });
+
+  DATA.areas.forEach(function(a){
+    var o = document.createElement('option');
+    o.value = a.id;
+    o.textContent = a.title + ' · ' + (DATA.acount[a.id] || 0) + ' أداة';
+    areaSel.appendChild(o);
+  });
+
+  function fillSubs(){
+    var list = SUBS[areaSel.value] || [];
+    subSel.innerHTML = '';
+    list.forEach(function(s){
+      var o = document.createElement('option');
+      o.value = s.id; o.textContent = s.title;
+      subSel.appendChild(o);
+    });
+  }
+  fillSubs();
+  areaSel.addEventListener('change', fillSubs);
+
+  function syncScope(){
+    var v = scope.value;
+    aw.hidden = (v === 'all');
+    sw.hidden = (v !== 'sub');
+  }
+  scope.addEventListener('change', syncScope);
+  syncScope();
+
+  function fmtDate(s){
+    if(!s) return '';
+    var M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var p = s.split('-');
+    return parseInt(p[2],10) + ' ' + M[parseInt(p[1],10)-1] + ' ' + p[0];
+  }
+
+  function loadCat(){
+    if(cat) return Promise.resolve(cat);
+    return fetch('data/catalog.json').then(function(r){
+      if(!r.ok) throw new Error('catalog ' + r.status);
+      return r.json();
+    }).then(function(d){ cat = d; return d; });
+  }
+
+  function scopeTitle(){
+    var v = scope.value;
+    if(v === 'all') return 'عام — كل الأدوات';
+    if(v === 'area') return 'مجال ' + (AREA[areaSel.value] || '');
+    return 'قسم ' + (SUBN[areaSel.value + '/' + subSel.value] || '') + ' جوه ' + (AREA[areaSel.value] || '');
+  }
+
+  function pick(rows){
+    var v = scope.value;
+    if(v === 'all') return rows.slice();
+    if(v === 'area') return rows.filter(function(r){ return r[2] === areaSel.value; });
+    return rows.filter(function(r){ return r[2] === areaSel.value && r[3] === subSel.value; });
+  }
+
+  function build(rows){
+    var L = [], byArea = {};
+    rows.forEach(function(r){ (byArea[r[2]] = byArea[r[2]] || []).push(r); });
+    var ids = DATA.areas.map(function(a){ return a.id; }).filter(function(id){ return byArea[id]; });
+
+    L.push('بروميت عام — مرجع أدوات المطوّر (mahmoud-gala-dev.github.io/dev-toolbox)');
+    L.push('النطاق: ' + scopeTitle() + ' · ' + rows.length + ' أداة · آخر تحقق ' + fmtDate(DATA.checked));
+    L.push('');
+    L.push('أنا بشتغل على مشروع، وفي إيدي قايمة الأدوات اللي تحت كلها. راجعها، اختار منها اللي يناسب مشروعي، وثبّت اللي هحتاجه بس، وسيب الباقي.');
+    L.push('');
+    L.push('المشروع: [اكتب هنا نوع المشروع، الستاك، والقيود المهمة]');
+    L.push('');
+    L.push('الأدوات:');
+    ids.forEach(function(id){
+      L.push('');
+      L.push('## ' + (AREA[id] || id) + ' (' + byArea[id].length + ' أداة)');
+      var bySub = {};
+      byArea[id].forEach(function(r){ (bySub[r[3]] = bySub[r[3]] || []).push(r); });
+      var order = (SUBS[id] || []).map(function(s){ return s.id; }).filter(function(sid){ return bySub[sid]; });
+      Object.keys(bySub).forEach(function(sid){ if(order.indexOf(sid) === -1) order.push(sid); });
+      order.forEach(function(sid){
+        L.push('### ' + (SUBN[id + '/' + sid] || sid) + ' (' + bySub[sid].length + ')');
+        bySub[sid].forEach(function(r){
+          L.push('- ' + r[0] + ' — ' + r[1] + (r[4] ? ' — تثبيت: ' + r[4] : ''));
+        });
+      });
+    });
+    L.push('');
+    L.push('قواعد:');
+    L.push('- راجع القايمة كلها الأول، واختار اللي يناسب المشروع فعلاً؛ متثبتش أداة مش محتاجها.');
+    L.push('- ثبّت بالأمر الرسمي للبيئة اللي بشتغل بيها. لو الأمر مش مكتوب جنب الأداة، هاته من صفحتها الرسمية ومتخترعوش.');
+    L.push('- متخترعش أسماء حزم ولا إصدارات ولا مسارات.');
+    L.push('- اشرح اللي هتعمله قبل ما تعدّل أي ملف، واستنى موافقتي.');
+    L.push('- بعد التثبيت اديني خطوات أتأكد بيها إن كل حاجة شغالة.');
+    return L.join('\n');
+  }
+
+  function legacyCopy(t){
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function flash(ok){
+    var orig = copy.getAttribute('data-label') || copy.textContent;
+    copy.setAttribute('data-label', orig);
+    copy.textContent = ok ? 'اتنسخ ✓' : 'مااتنسخش، جرّب تاني';
+    copy.classList.toggle('done', ok);
+    clearTimeout(copy._t);
+    copy._t = setTimeout(function(){
+      copy.textContent = orig;
+      copy.classList.remove('done');
+    }, 2200);
+    if(!ok){
+      hint.className = 'hint err';
+      hint.textContent = 'المتصفح منع النسخ التلقائي. اضغط «اعرض البروميت» وانسخ النص بيدك من الصندوق.';
+      body.hidden = false;
+      toggle.textContent = 'اخفي البروميت';
+      toggle.setAttribute('aria-expanded','true');
+    }
+  }
+
+  copy.addEventListener('click', function(){
+    var t = code.textContent || '';
+    if(!t){ flash(false); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ flash(true); }, function(){ flash(legacyCopy(t)); });
+      return;
+    }
+    flash(legacyCopy(t));
+  });
+
+  toggle.addEventListener('click', function(){
+    var hidden = body.hasAttribute('hidden');
+    if(hidden){ body.removeAttribute('hidden'); toggle.textContent = 'اخفي البروميت'; toggle.setAttribute('aria-expanded','true'); }
+    else { body.setAttribute('hidden',''); toggle.textContent = 'اعرض البروميت'; toggle.setAttribute('aria-expanded','false'); }
+  });
+
+  make.addEventListener('click', function(){
+    if(busy) return;
+    busy = true;
+    make.disabled = true;
+    var old = make.textContent;
+    make.textContent = 'بيجهّز…';
+    hint.className = 'hint';
+    hint.textContent = 'بيحمّل أسماء الأدوات…';
+    loadCat().then(function(rows){
+      var picked = pick(rows);
+      if(!picked.length) throw new Error('empty');
+      var text = build(picked);
+      code.textContent = text;
+      body.setAttribute('hidden','');
+      toggle.hidden = false;
+      toggle.textContent = 'اعرض البروميت';
+      toggle.setAttribute('aria-expanded','false');
+      copy.hidden = false;
+      copy.textContent = 'انسخ البروميت';
+      copy.removeAttribute('data-label');
+      hint.className = 'hint ok';
+      hint.innerHTML = 'جاهز: <b>' + picked.length + '</b> أداة في نطاق <b>' + scopeTitle() + '</b> · ' +
+        Math.round(text.length / 1024) + ' كيلوبايت نص. الزرار بينسخه كامل مرة واحدة.';
+    }).catch(function(err){
+      hint.className = 'hint err';
+      hint.textContent = (err && err.message === 'empty')
+        ? 'النطاق ده مفيهوش أدوات، جرّب مجال أو قسم تاني.'
+        : 'مش قادر أجيب بيانات الأدوات دلوقتي. جرّب تاني بعد شوية.';
+      copy.hidden = true; toggle.hidden = true; body.setAttribute('hidden','');
+    }).then(function(){
+      busy = false;
+      make.disabled = false;
+      make.textContent = old;
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
