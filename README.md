@@ -12,4 +12,4 @@
 
 الصفحة: https://mahmoud-gala-dev.github.io/dev-toolbox/
 
-`index.html` صفحة واحدة مستقلة، والصفحات في `libs/`. الخط العربي (IBM Plex Sans Arabic، رخصة OFL) مخزّن محليًا في `fonts/`، فمفيش اعتماد على أي خدمة خارجية ولا خطوة build.
+`index.html` صفحة واحدة مستقلة، والصفحات في `libs/`. الخطوط: Alexandria للنصوص وJetBrains Mono للأرقام والأكواد (رخصة SIL OFL)، مخزّنة محليًا في `fonts/`، فمفيش اعتماد على أي خدمة خارجية ولا خطوة build.
