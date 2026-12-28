@@ -1,6 +1,6 @@
 {
-  "started": "2026-12-21T13:42:43Z",
-  "finished": "2026-12-21T13:42:54Z",
+  "started": "2026-12-28T14:59:27Z",
+  "finished": "2026-12-28T14:59:39Z",
   "mode": "crawl",
   "start": "https://mahmoud-gala-dev.github.io/dev-toolbox/",
   "origin": "https://mahmoud-gala-dev.github.io",
@@ -14,14 +14,14 @@
       "depth": 0,
       "status": 200,
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
-      "ms": 845,
+      "ms": 1666,
       "timings": {
-        "ttfb": 669,
-        "domContentLoaded": 685,
-        "load": 845,
+        "ttfb": 1392,
+        "domContentLoaded": 1550,
+        "load": 1666,
         "transferKB": 24.9,
         "resources": 8,
-        "fcp": 972
+        "fcp": 1804
       },
       "shot": "shots/01-dev-toolbox.jpg",
       "console": [],
@@ -34,14 +34,14 @@
       "depth": 1,
       "status": 200,
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
-      "ms": 127,
+      "ms": 138,
       "timings": {
-        "ttfb": 74,
-        "domContentLoaded": 88,
-        "load": 127,
+        "ttfb": 80,
+        "domContentLoaded": 97,
+        "load": 138,
         "transferKB": 24.9,
         "resources": 8,
-        "fcp": 332
+        "fcp": 364
       },
       "shot": "shots/02-dev-toolbox_index.html.jpg",
       "console": [],
@@ -54,14 +54,14 @@
       "depth": 1,
       "status": 200,
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
-      "ms": 66,
+      "ms": 74,
       "timings": {
-        "ttfb": 5,
-        "domContentLoaded": 25,
-        "load": 66,
+        "ttfb": 17,
+        "domContentLoaded": 42,
+        "load": 74,
         "transferKB": 24.9,
         "resources": 9,
-        "fcp": 296
+        "fcp": 304
       },
       "shot": "shots/03-dev-toolbox_index.html.jpg",
       "console": [],
@@ -74,14 +74,14 @@
       "depth": 1,
       "status": 200,
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
-      "ms": 67,
+      "ms": 76,
       "timings": {
-        "ttfb": 4,
-        "domContentLoaded": 33,
-        "load": 67,
+        "ttfb": 13,
+        "domContentLoaded": 41,
+        "load": 76,
         "transferKB": 24.9,
         "resources": 9,
-        "fcp": 288
+        "fcp": 316
       },
       "shot": "shots/04-dev-toolbox_index.html.jpg",
       "console": [],
@@ -94,14 +94,14 @@
       "depth": 1,
       "status": 200,
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
-      "ms": 63,
+      "ms": 73,
       "timings": {
-        "ttfb": 4,
-        "domContentLoaded": 23,
-        "load": 63,
+        "ttfb": 14,
+        "domContentLoaded": 41,
+        "load": 73,
         "transferKB": 24.9,
         "resources": 9,
-        "fcp": 276
+        "fcp": 312
       },
       "shot": "shots/05-dev-toolbox_index.html.jpg",
       "console": [],
@@ -114,14 +114,14 @@
       "depth": 1,
       "status": 200,
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
-      "ms": 63,
+      "ms": 71,
       "timings": {
-        "ttfb": 4,
-        "domContentLoaded": 28,
-        "load": 63,
+        "ttfb": 14,
+        "domContentLoaded": 39,
+        "load": 71,
         "transferKB": 24.9,
         "resources": 9,
-        "fcp": 280
+        "fcp": 300
       },
       "shot": "shots/06-dev-toolbox_index.html.jpg",
       "console": [],
@@ -134,14 +134,14 @@
       "depth": 1,
       "status": 200,
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
-      "ms": 81,
+      "ms": 72,
       "timings": {
-        "ttfb": 5,
-        "domContentLoaded": 39,
-        "load": 81,
+        "ttfb": 13,
+        "domContentLoaded": 33,
+        "load": 72,
         "transferKB": 24.9,
         "resources": 9,
-        "fcp": 288
+        "fcp": 280
       },
       "shot": "shots/07-dev-toolbox_index.html.jpg",
       "console": [],
@@ -154,14 +154,14 @@
       "depth": 1,
       "status": 200,
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
-      "ms": 64,
+      "ms": 76,
       "timings": {
-        "ttfb": 4,
-        "domContentLoaded": 23,
-        "load": 64,
+        "ttfb": 13,
+        "domContentLoaded": 37,
+        "load": 76,
         "transferKB": 24.9,
         "resources": 9,
-        "fcp": 276
+        "fcp": 328
       },
       "shot": "shots/08-dev-toolbox_index.html.jpg",
       "console": [],
@@ -174,45 +174,34 @@
       "depth": 1,
       "status": 200,
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
-      "ms": 65,
+      "ms": 67,
       "timings": {
-        "ttfb": 4,
-        "domContentLoaded": 24,
-        "load": 65,
+        "ttfb": 13,
+        "domContentLoaded": 35,
+        "load": 67,
         "transferKB": 24.9,
         "resources": 9,
-        "fcp": 268
+        "fcp": 300
       },
       "shot": "shots/09-dev-toolbox_index.html.jpg",
-      "console": [
-        {
-          "text": "Failed to load resource: the server responded with a status of 503 ()",
-          "at": "2026-12-21T13:42:49Z"
-        }
-      ],
+      "console": [],
       "warnings": [],
       "failed": [],
-      "http": [
-        {
-          "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/data/agent.json",
-          "status": 503,
-          "type": "fetch"
-        }
-      ]
+      "http": []
     },
     {
       "url": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html?area=agents",
       "depth": 1,
       "status": 200,
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
-      "ms": 61,
+      "ms": 71,
       "timings": {
-        "ttfb": 5,
-        "domContentLoaded": 28,
-        "load": 61,
+        "ttfb": 14,
+        "domContentLoaded": 40,
+        "load": 71,
         "transferKB": 24.9,
         "resources": 9,
-        "fcp": 276
+        "fcp": 284
       },
       "shot": "shots/10-dev-toolbox_index.html.jpg",
       "console": [],
@@ -225,14 +214,14 @@
       "depth": 1,
       "status": 200,
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
-      "ms": 62,
+      "ms": 71,
       "timings": {
-        "ttfb": 3,
-        "domContentLoaded": 31,
-        "load": 62,
+        "ttfb": 14,
+        "domContentLoaded": 34,
+        "load": 71,
         "transferKB": 24.9,
         "resources": 9,
-        "fcp": 280
+        "fcp": 304
       },
       "shot": "shots/11-dev-toolbox_index.html.jpg",
       "console": [],
@@ -245,14 +234,14 @@
       "depth": 1,
       "status": 200,
       "title": "فاحص الموقع ورحلة المستخدم — مرجع أدوات المطوّر",
-      "ms": 81,
+      "ms": 100,
       "timings": {
-        "ttfb": 40,
-        "domContentLoaded": 49,
-        "load": 81,
+        "ttfb": 56,
+        "domContentLoaded": 66,
+        "load": 100,
         "transferKB": 11.8,
         "resources": 7,
-        "fcp": 172
+        "fcp": 212
       },
       "shot": "shots/12-dev-toolbox_checker_index.html.jpg",
       "console": [],
@@ -274,12 +263,12 @@
       "landed": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html",
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
       "timings": {
-        "ttfb": 2,
-        "domContentLoaded": 22,
-        "load": 37,
+        "ttfb": 4,
+        "domContentLoaded": 28,
+        "load": 48,
         "transferKB": 0,
         "resources": 8,
-        "fcp": 376
+        "fcp": 312
       },
       "ok": true,
       "shot": "shots/step-01-nav.jpg"
@@ -296,12 +285,12 @@
       "landed": "https://mahmoud-gala-dev.github.io/dev-toolbox/index.html",
       "title": "مرجع أدوات المطوّر — أدوات وأطر ومكتبات في ست مجالات",
       "timings": {
-        "ttfb": 4,
-        "domContentLoaded": 78,
-        "load": 91,
+        "ttfb": 3,
+        "domContentLoaded": 29,
+        "load": 51,
         "transferKB": 0,
         "resources": 8,
-        "fcp": 296
+        "fcp": 320
       },
       "ok": true,
       "shot": "shots/step-02-nav.jpg"
@@ -391,12 +380,12 @@
     "pages": 12,
     "steps": 2,
     "stepsOk": 2,
-    "consoleErrors": 1,
+    "consoleErrors": 0,
     "failedReq": 0,
-    "httpErr": 1,
+    "httpErr": 0,
     "brokenLinks": 0,
     "linksChecked": 13,
-    "avgLoad": 137,
-    "slowest": 845
+    "avgLoad": 213,
+    "slowest": 1666
   }
 }
