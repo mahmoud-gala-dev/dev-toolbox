@@ -744,6 +744,17 @@ select option:disabled{color:#8a97b3}
 }
 
 </style>
+<!-- pwa:start -->
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أدوات المطوّر">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<!-- pwa:end -->
 </head>
 <body>
 <header class="sitebar"><div class="sbw"><a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="12.5" rx="3"/><path d="M8.6 6.5V5A1.6 1.6 0 0 1 10.2 3.4h3.6A1.6 1.6 0 0 1 15.4 5v1.5"/><path d="M3 11h18"/><circle cx="8" cy="15" r="1.1"/><circle cx="12" cy="15" r="1.1"/></svg></span><span class="bname">مرجع أدوات المطوّر</span></a><nav class="snav"><a href="index.html#sections">الأقسام</a><a href="index.html">كل الأدوات</a><a class="cta" href="https://github.com/mahmoud-gala-dev/dev-toolbox" target="_blank" rel="noopener">GitHub ↗</a></nav><button class="sbtn" type="button" aria-label="بحث" onclick="var q=document.getElementById('q');if(q){q.focus();q.scrollIntoView({block:'center',behavior:'smooth'});}"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button></div></header>
@@ -1381,5 +1392,25 @@ render();
 })();
 
 </script>
+<!-- pwa-body:start -->
+<style>#pwa-install{position:fixed;inset-inline:auto;bottom:18px;left:50%;transform:translate(-50%,140%) ;z-index:2147483000;
+display:flex;align-items:center;gap:10px;background:#101826;color:#fff;border:1px solid rgba(255,255,255,.14);
+border-radius:999px;padding:10px 16px;font:600 14px/1.2 system-ui,"Segoe UI",Tahoma,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45);
+transition:transform .35s ease;direction:rtl}#pwa-install.show{transform:translate(-50%,0)}
+#pwa-install button{background:#0f172a;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+#pwa-install .x{background:transparent;color:#93a3b8;padding:4px 6px;font-size:16px}</style>
+<div id="pwa-install" role="dialog" aria-label="تثبيت التطبيق"><span>ثبّت أدوات المطوّر على جهازك</span>
+<button type="button" id="pwa-install-go">تثبيت</button><button type="button" class="x" id="pwa-install-x" aria-label="إغلاق">×</button></div>
+<script>
+(function(){
+  var bar=document.getElementById('pwa-install'),go=document.getElementById('pwa-install-go'),x=document.getElementById('pwa-install-x'),ev=null;
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;if(bar)bar.classList.add('show');});
+  if(go)go.addEventListener('click',function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;if(bar)bar.classList.remove('show');});});
+  if(x)x.addEventListener('click',function(){if(bar)bar.classList.remove('show');});
+  window.addEventListener('appinstalled',function(){if(bar)bar.classList.remove('show');ev=null;});
+})();
+</script>
+<!-- pwa-body:end -->
 </body>
 </html>
